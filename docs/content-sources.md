@@ -1,0 +1,14 @@
+# Content sources
+
+Sources for the seed data in `db/seed-data.ts` (MKS-28). Checked 8 Dec 2026 against official sources; a news site is used only where no official page exists, and is marked.
+
+| Item | Value found | Source URL |
+|---|---|---|
+| a. Lontara+ | Official site "Lontara+ – Satu Kota Satu App". Apps on Google Play and App Store, published by Diskominfo Kota Makassar (© Pemerintah Kota Makassar). Also listed at makassarkota.go.id/layanan. | https://lontaraplus.makassarkota.go.id/ · https://play.google.com/store/apps/details?id=com.makassar.superapps · https://apps.apple.com/us/app/lontara/id6746370727 · https://makassarkota.go.id/layanan |
+| b. Akta kelahiran anak (Dukcapil Makassar) | Foto asli: (1) KTP Ayah jika masih hidup (2) KTP Ibu jika masih hidup (3) KTP Pelapor (4) Kartu Keluarga terbaru (5) Surat Keterangan Lahir dari Rumah Sakit/Kelurahan (6) Ijazah bagi yang memiliki (7) Buku Nikah/Akta Perkawinan orang tua (8) Formulir Pelaporan Kelahiran yang telah diisi (9) SPTJM Kebenaran Kelahiran + 2 E-KTP saksi, jika tidak ada Surat Keterangan Lahir (10) SPTJM Pasangan Suami Istri + 2 E-KTP saksi, jika tidak ada Buku Nikah. FAQ: hasil dokumen dikirim lewat email. | https://dukcapil.makassarkota.go.id/layanan/akta-kelahiran · https://dukcapil.makassarkota.go.id/faq |
+| b. Akta – account needed | Yes, the official page shows 'Masuk untuk mengajukan' (checked manually 8 Dec 2026) | https://dukcapil.makassarkota.go.id/layanan/akta-kelahiran |
+| c. LAPOR! – complaint content | Pengaduan paling sedikit memuat: substansi pengaduan; pihak yang terlibat; waktu, tempat/lokasi, dan kronologi kejadian. Bukti pendukung boleh dilampirkan (maks. 2 MB). Fitur Anonim dan Rahasia tersedia. | https://sp4n.lapor.go.id/faq |
+| c. LAPOR! – registration | Official FAQ: "Portal menyediakan mekanisme pendaftaran dan login." Old official form (span.lapor.go.id) asks Nama Lengkap, Email, Kata Sandi. "Nama sesuai KTP": NOT FOUND. Register page sp4n.lapor.go.id/account/register still shows a maintenance notice (23 Oct–2 Nov 2026). | https://sp4n.lapor.go.id/faq · https://span.lapor.go.id/tutorial-video/cara-daftar |
+| d. SPMB SD | Only a 2025 image: usia 7 tahun (min. 6 tahun pada 1 Juli); jalur domisili wajib KK terbit min. 1 tahun sebelum pendaftaran. No full document list. | https://spmb.makassarkota.go.id/login/faq_sd |
+| d. SPMB SMP | 2025 image: telah menyelesaikan kelas 6 SD/sederajat; usia maks. 15 tahun pada 1 Juli; jalur domisili wajib KK terbit min. 1 tahun sebelum pendaftaran. No full document list. | https://spmb.makassarkota.go.id/login/faq_smp |
+| d. Fallback (NEWS, no official list) | Tribun Timur, 2 Jun 2026, quoting Kadisdik Makassar: dokumen utama semua jenjang adalah KK dan Akta Kelahiran; SPMB 2026 daftar lewat portal SPMB dan aplikasi Lontara+. | https://makassar.tribunnews.com/makassarmulia/1839939/mau-daftar-tk-sd-smp-di-makassar-ini-dokumen-wajib-spmb-2026-yang-harus-disiapkan |
