@@ -1,27 +1,42 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, test } from 'vitest';
 import { searchServices } from '@/lib/search';
+import { sampleServices } from '@/lib/sample-services';
 
-const services = [
-  { name: 'KTP', slug: 'ktp' },
-  { name: 'Akta Kelahiran', slug: 'akta-kelahiran' },
-  { name: 'Pengaduan', slug: 'pengaduan' },
-  { name: 'Daftar Sekolah SD/SMP', slug: 'daftar-sekolah' },
-];
+function firstResultName(query: string): string | undefined {
+  return searchServices(sampleServices, query)[0]?.name;
+}
 
 describe('searchServices', () => {
-  it('returns services whose name or slug contains the query', () => {
-    expect(searchServices(services, 'akta')).toEqual([
-      { name: 'Akta Kelahiran', slug: 'akta-kelahiran' },
-    ]);
+  test('MKS-6 acceptance: "E-KTP" returns KTP Elektronik first', () => {
+    expect(firstResultName('E-KTP')).toBe('KTP Elektronik');
   });
 
-  it('returns an empty array when nothing matches', () => {
-    expect(searchServices(services, 'paspor')).toEqual([]);
+  test.each([
+    ['ktp', 'KTP Elektronik'],
+    ['e-ktp', 'KTP Elektronik'],
+    ['kartu tanda penduduk', 'KTP Elektronik'],
+    ['akta kelahiran', 'Akta Kelahiran'],
+    ['akta lahir', 'Akta Kelahiran'],
+    ['akte kelahiran', 'Akta Kelahiran'],
+    ['pengaduan', 'Pengaduan'],
+    ['lapor', 'Pengaduan'],
+    ['aduan', 'Pengaduan'],
+    ['daftar sekolah', 'Daftar Sekolah (SD/SMP)'],
+    ['spmb', 'Daftar Sekolah (SD/SMP)'],
+    ['ppdb', 'Daftar Sekolah (SD/SMP)'],
+  ])('"%s" returns %s first', (query, expectedName) => {
+    expect(firstResultName(query)).toBe(expectedName);
   });
 
-  it('matches regardless of letter case', () => {
-    expect(searchServices(services, 'PENGADUAN')).toEqual([
-      { name: 'Pengaduan', slug: 'pengaduan' },
-    ]);
+  test('mixed case input with extra spaces still matches', () => {
+    expect(firstResultName('  Kartu  TANDA Penduduk ')).toBe('KTP Elektronik');
+  });
+
+  test('blank query returns an empty array', () => {
+    expect(searchServices(sampleServices, '   ')).toEqual([]);
+  });
+
+  test('"paspor" returns an empty array', () => {
+    expect(searchServices(sampleServices, 'paspor')).toEqual([]);
   });
 });
