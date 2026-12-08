@@ -109,7 +109,7 @@ export const seedServices: ServiceEntry[] = [
     modeNote: null,
     needsAccount: true,
     accountNote:
-      'Perlu akun. SP4N-LAPOR!: daftar dengan nama lengkap, email, dan kata sandi, dan bisa memilih lapor secara anonim atau rahasia',
+      'Lontara+ dan SP4N-LAPOR! sama-sama perlu akun. SP4N-LAPOR!: daftar dengan nama lengkap, email, dan kata sandi, dan bisa lapor secara anonim atau rahasia.',
     sourceUrl: 'https://sp4n.lapor.go.id/faq',
     lastCheckedAt,
     channels: [
@@ -150,7 +150,7 @@ export const seedServices: ServiceEntry[] = [
     modeNote: null,
     needsAccount: true,
     accountNote:
-      'Perlu akun. Cari NISN atau NIK di situs SPMB untuk mendapat nama pengguna dan kata sandi, lalu login. Belum punya NISN: pilih Daftar Akun.',
+      'Cari NISN atau NIK di situs SPMB untuk mendapat nama pengguna dan kata sandi, lalu login. Belum punya NISN: pilih Daftar Akun.',
     sourceUrl: spmbUrl,
     lastCheckedAt,
     channels: [
