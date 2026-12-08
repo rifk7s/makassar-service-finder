@@ -1,7 +1,9 @@
+import { asc, eq } from 'drizzle-orm';
 import { cacheLife } from 'next/cache';
 import { db } from '@/db';
-import { services } from '@/db/schema';
+import { channels, services } from '@/db/schema';
 import type { SearchableService } from '@/lib/search';
+import { toServiceDetail, type ServiceDetail } from '@/lib/service-detail';
 import type { ServiceMode } from '@/lib/validate-service';
 
 export type ServiceListItem = SearchableService & {
@@ -30,4 +32,28 @@ export async function getAllServices(): Promise<ServiceListItem[]> {
     // Entries are checked by validateServiceEntry() before seeding.
     mode: row.mode as ServiceMode,
   }));
+}
+
+// Returns null when no service has this slug. The data rarely changes, so it is cached.
+export async function getServiceBySlug(slug: string): Promise<ServiceDetail | null> {
+  'use cache';
+  cacheLife('hours');
+
+  const rows = await db
+    .select({
+      slug: services.slug,
+      name: services.name,
+      agency: services.agency,
+      summary: services.summary,
+      mode: services.mode,
+      channelName: channels.name,
+      channelDescription: channels.description,
+      channelUrl: channels.url,
+    })
+    .from(services)
+    .leftJoin(channels, eq(channels.serviceId, services.id))
+    .where(eq(services.slug, slug))
+    .orderBy(asc(channels.id));
+
+  return toServiceDetail(rows);
 }
