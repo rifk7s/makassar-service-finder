@@ -46,3 +46,4 @@ Before the final response, run one reporting pass. If candidates remain, run `np
 - Write a Vitest test for any logic function (search, filters). Run npm test before pushing.
 - Prefer simple, readable code with clear names over clever code.
 - Keep PRs small. One story, one PR.
+- PR bodies, commit messages and code comments only mention the PR's own Jira key; refer to other stories by name (S3, S4...).
