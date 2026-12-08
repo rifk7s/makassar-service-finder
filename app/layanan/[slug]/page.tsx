@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { DocumentsSection } from '@/components/documents-section';
 import { InPersonBadge } from '@/components/in-person-badge';
+import { SourceSection } from '@/components/source-section';
 import type { ServiceChannel } from '@/lib/service-detail';
 import { getAllServices, getServiceBySlug } from '@/lib/services';
 import { BackLink } from './back-link';
@@ -59,11 +61,13 @@ export default async function ServicePage({ params }: PageProps<'/layanan/[slug]
         </ul>
       </section>
 
-      {/* S3 (Keane): "Dokumen yang perlu disiapkan" section goes here. */}
+      <DocumentsSection slug={service.slug} />
 
       {/* S4: account section (is an account needed, and on which system) goes here. */}
 
       {/* S5: office section (address and opening hours) goes here. */}
+
+      <SourceSection slug={service.slug} />
     </main>
   );
 }
