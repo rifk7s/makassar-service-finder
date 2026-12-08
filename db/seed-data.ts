@@ -149,19 +149,15 @@ export const seedServices: ServiceEntry[] = [
     mode: 'online',
     modeNote: null,
     needsAccount: true,
-    accountNote: 'Perlu akun SPMB Kota Makassar',
+    accountNote:
+      'Perlu akun. Cari NISN atau NIK di situs SPMB untuk mendapat nama pengguna dan kata sandi, lalu login. Belum punya NISN: pilih Daftar Akun.',
     sourceUrl: spmbUrl,
     lastCheckedAt,
     channels: [
       {
         name: 'SPMB Kota Makassar',
-        description: 'Situs resmi penerimaan murid baru SD dan SMP',
+        description: 'Situs resmi SPMB Dinas Pendidikan Kota Makassar, bagian dari Lontara+',
         url: spmbUrl,
-      },
-      {
-        name: 'Lontara+',
-        description: 'Pendaftaran SPMB juga tersedia lewat aplikasi Lontara+',
-        url: lontaraUrl,
       },
     ],
     documents: [
