@@ -59,11 +59,11 @@ export default async function ServicePage({ params }: PageProps<'/layanan/[slug]
         </ul>
       </section>
 
-      {/* MKS-8 (Keane): "Dokumen yang perlu disiapkan" section goes here. */}
+      {/* S3 (Keane): "Dokumen yang perlu disiapkan" section goes here. */}
 
-      {/* MKS-9: account section (is an account needed, and on which system) goes here. */}
+      {/* S4: account section (is an account needed, and on which system) goes here. */}
 
-      {/* MKS-10: office section (address and opening hours) goes here. */}
+      {/* S5: office section (address and opening hours) goes here. */}
     </main>
   );
 }
