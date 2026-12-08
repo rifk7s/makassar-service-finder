@@ -1,6 +1,6 @@
 # Content sources
 
-Sources for the seed data in `db/seed-data.ts` (MKS-28). Checked 8 Dec 2026 against official sources; a news site is used only where no official page exists, and is marked.
+Sources for the seed data in `db/seed-data.ts` (MKS-28). Checked 8 Dec 2026 against public official pages.
 
 | Item | Value found | Source URL |
 |---|---|---|
@@ -9,6 +9,6 @@ Sources for the seed data in `db/seed-data.ts` (MKS-28). Checked 8 Dec 2026 agai
 | b. Akta – account needed | Yes, the official page shows 'Masuk untuk mengajukan' (checked manually 8 Dec 2026) | https://dukcapil.makassarkota.go.id/layanan/akta-kelahiran |
 | c. LAPOR! – complaint content | Pengaduan paling sedikit memuat: substansi pengaduan; pihak yang terlibat; waktu, tempat/lokasi, dan kronologi kejadian. Bukti pendukung boleh dilampirkan (maks. 2 MB). Fitur Anonim dan Rahasia tersedia. | https://sp4n.lapor.go.id/faq |
 | c. LAPOR! – registration | Official FAQ: "Portal menyediakan mekanisme pendaftaran dan login." Old official form (span.lapor.go.id) asks Nama Lengkap, Email, Kata Sandi. "Nama sesuai KTP": NOT FOUND. Register page sp4n.lapor.go.id/account/register still shows a maintenance notice (23 Oct–2 Nov 2026). | https://sp4n.lapor.go.id/faq · https://span.lapor.go.id/tutorial-video/cara-daftar |
-| d. SPMB SD | Only a 2025 image: usia 7 tahun (min. 6 tahun pada 1 Juli); jalur domisili wajib KK terbit min. 1 tahun sebelum pendaftaran. No full document list. | https://spmb.makassarkota.go.id/login/faq_sd |
-| d. SPMB SMP | 2025 image: telah menyelesaikan kelas 6 SD/sederajat; usia maks. 15 tahun pada 1 Juli; jalur domisili wajib KK terbit min. 1 tahun sebelum pendaftaran. No full document list. | https://spmb.makassarkota.go.id/login/faq_smp |
-| d. Fallback (NEWS, no official list) | Tribun Timur, 2 Jun 2026, quoting Kadisdik Makassar: dokumen utama semua jenjang adalah KK dan Akta Kelahiran; SPMB 2026 daftar lewat portal SPMB dan aplikasi Lontara+. | https://makassar.tribunnews.com/makassarmulia/1839939/mau-daftar-tk-sd-smp-di-makassar-ini-dokumen-wajib-spmb-2026-yang-harus-disiapkan |
+| d. SPMB SD | SPMB Makassar requirement image is from 2025 (checked 8 Dec 2026): usia 7 tahun (min. 6 tahun pada 1 Juli); jalur domisili wajib KK terbit min. 1 tahun sebelum pendaftaran. No full document list. | https://spmb.makassarkota.go.id/login/faq_sd |
+| d. SPMB SMP | SPMB Makassar requirement image is from 2025 (checked 8 Dec 2026): telah menyelesaikan kelas 6 SD/sederajat; usia maks. 15 tahun pada 1 Juli; jalur domisili wajib KK terbit min. 1 tahun sebelum pendaftaran. No full document list. | https://spmb.makassarkota.go.id/login/faq_smp |
+| d. SPMB documents 2 and 3 (Permendikdasmen 3/2025) | Pasal 14 ayat 1: persyaratan usia dibuktikan dengan akta kelahiran atau surat keterangan lahir → document 2 "Akta kelahiran atau surat keterangan lahir". Pasal 14 ayat 2: telah menyelesaikan jenjang sebelumnya dibuktikan dengan ijazah atau surat keterangan lulus → document 3 "Ijazah SD atau Surat Keterangan Lulus (untuk SMP)". | https://peraturan.bpk.go.id/Download/376799/Permendikdasmen-no-3-tahun-2025.pdf |

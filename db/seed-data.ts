@@ -166,7 +166,7 @@ export const seedServices: ServiceEntry[] = [
     ],
     documents: [
       'Kartu Keluarga (KK), terbit minimal 1 tahun sebelum pendaftaran untuk jalur domisili',
-      'Akta Kelahiran',
+      'Akta kelahiran atau surat keterangan lahir',
       'Ijazah SD atau Surat Keterangan Lulus (untuk SMP)',
     ],
     offices: [],
