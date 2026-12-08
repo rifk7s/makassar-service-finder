@@ -3,7 +3,7 @@ import type { ServiceEntry } from '@/lib/validate-service';
 // Sources for every value are listed in docs/content-sources.md.
 const lastCheckedAt = '2026-12-08';
 
-const lontaraUrl = 'https://lontaraplus.makassarkota.go.id/';
+const lontaraUrl = 'https://lontaraplus.go.id/landing';
 const dukcapilUrl = 'https://dukcapil.makassarkota.go.id';
 const spmbUrl = 'https://spmb.makassarkota.go.id';
 
