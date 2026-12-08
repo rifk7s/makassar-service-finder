@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { AccountSection } from '@/components/account-section';
 import { DocumentsSection } from '@/components/documents-section';
 import { InPersonBadge } from '@/components/in-person-badge';
 import { SourceSection } from '@/components/source-section';
@@ -63,7 +64,11 @@ export default async function ServicePage({ params }: PageProps<'/layanan/[slug]
 
       <DocumentsSection slug={service.slug} />
 
-      {/* S4: account section (is an account needed, and on which system) goes here. */}
+      <AccountSection
+        needsAccount={service.needsAccount}
+        accountNote={service.accountNote}
+        accountSite={service.channels[0]}
+      />
 
       {/* S5: office section (address and opening hours) goes here. */}
 

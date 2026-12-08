@@ -3,7 +3,7 @@ import type { ServiceEntry } from '@/lib/validate-service';
 // Sources for every value are listed in docs/content-sources.md.
 const lastCheckedAt = '2026-12-08';
 
-const lontaraUrl = 'https://lontaraplus.makassarkota.go.id/';
+const lontaraUrl = 'https://lontaraplus.go.id/landing';
 const dukcapilUrl = 'https://dukcapil.makassarkota.go.id';
 const spmbUrl = 'https://spmb.makassarkota.go.id';
 
@@ -26,7 +26,7 @@ export const seedServices: ServiceEntry[] = [
     modeNote:
       'Perekaman foto, sidik jari, dan iris mata harus dilakukan sendiri, tidak bisa diwakilkan.',
     needsAccount: false,
-    accountNote: 'Tidak perlu akun untuk datang ke kantor',
+    accountNote: 'Datang langsung ke kantor Dukcapil untuk perekaman.',
     sourceUrl: 'https://setkab.go.id/?p=145140',
     lastCheckedAt,
     channels: [
@@ -66,7 +66,7 @@ export const seedServices: ServiceEntry[] = [
     modeNote: null,
     needsAccount: true,
     accountNote:
-      'Perlu masuk (login) di situs Dukcapil Kota Makassar sebelum mengajukan',
+      'Masuk (login) di situs Dukcapil Kota Makassar sebelum mengajukan.',
     sourceUrl: 'https://dukcapil.makassarkota.go.id/layanan/akta-kelahiran',
     lastCheckedAt,
     channels: [
@@ -109,7 +109,7 @@ export const seedServices: ServiceEntry[] = [
     modeNote: null,
     needsAccount: true,
     accountNote:
-      'Perlu akun. SP4N-LAPOR!: daftar dengan nama lengkap, email, dan kata sandi, dan bisa memilih lapor secara anonim atau rahasia',
+      'Lontara+ dan SP4N-LAPOR! sama-sama perlu akun. Lontara+ bisa masuk dengan Google atau email. Untuk SP4N-LAPOR!, daftar dengan nama lengkap, email, dan kata sandi. Laporan bisa dikirim secara anonim atau rahasia.',
     sourceUrl: 'https://sp4n.lapor.go.id/faq',
     lastCheckedAt,
     channels: [
@@ -150,7 +150,7 @@ export const seedServices: ServiceEntry[] = [
     modeNote: null,
     needsAccount: true,
     accountNote:
-      'Perlu akun. Cari NISN atau NIK di situs SPMB untuk mendapat nama pengguna dan kata sandi, lalu login. Belum punya NISN: pilih Daftar Akun.',
+      'Cari NISN atau NIK di situs SPMB untuk mendapat nama pengguna dan kata sandi, lalu masuk (login). Jika belum punya NISN, pilih Daftar Akun.',
     sourceUrl: spmbUrl,
     lastCheckedAt,
     channels: [

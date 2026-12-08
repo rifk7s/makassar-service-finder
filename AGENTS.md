@@ -47,3 +47,4 @@ Before the final response, run one reporting pass. If candidates remain, run `np
 - Prefer simple, readable code with clear names over clever code.
 - Keep PRs small. One story, one PR.
 - PR bodies, commit messages and code comments only mention the PR's own Jira key; refer to other stories by name (S3, S4...).
+- Writing in PR bodies, commit messages, docs and UI text uses no semicolons, and a colon only between a label and its value.

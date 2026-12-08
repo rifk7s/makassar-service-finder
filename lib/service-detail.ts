@@ -12,6 +12,8 @@ export type ServiceDetail = {
   agency: string;
   summary: string;
   mode: ServiceMode;
+  needsAccount: boolean;
+  accountNote: string;
   channels: ServiceChannel[];
 };
 
@@ -23,6 +25,8 @@ export type ServiceWithChannelRow = {
   agency: string;
   summary: string;
   mode: string;
+  needsAccount: boolean;
+  accountNote: string;
   channelName: string | null;
   channelDescription: string | null;
   channelUrl: string | null;
@@ -54,6 +58,8 @@ export function toServiceDetail(rows: ServiceWithChannelRow[]): ServiceDetail | 
     summary: firstRow.summary,
     // Entries are checked by validateServiceEntry() before seeding.
     mode: firstRow.mode as ServiceMode,
+    needsAccount: firstRow.needsAccount,
+    accountNote: firstRow.accountNote,
     channels: serviceChannels,
   };
 }

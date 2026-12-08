@@ -16,6 +16,8 @@ function joinedRowsFor(slug: string): ServiceWithChannelRow[] {
     agency: service.agency,
     summary: service.summary,
     mode: service.mode,
+    needsAccount: service.needsAccount,
+    accountNote: service.accountNote,
   };
 
   if (service.channels.length === 0) {
@@ -63,5 +65,20 @@ describe('toServiceDetail', () => {
 
   test('an unknown slug returns nothing', () => {
     expect(toServiceDetail(joinedRowsFor('xyz'))).toBeNull();
+  });
+
+  test('MKS-9 acceptance: daftar sekolah needs an account and links to the SPMB site', () => {
+    const daftarSekolah = toServiceDetail(joinedRowsFor('daftar-sekolah'));
+
+    expect(daftarSekolah?.needsAccount).toBe(true);
+    expect(daftarSekolah?.accountNote.trim()).not.toBe('');
+
+    const accountSiteUrl = new URL(daftarSekolah?.channels[0]?.url ?? '');
+    expect(accountSiteUrl.protocol).toBe('https:');
+    expect(accountSiteUrl.hostname).toBe('spmb.makassarkota.go.id');
+  });
+
+  test('ktp-elektronik does not need an account', () => {
+    expect(toServiceDetail(joinedRowsFor('ktp-elektronik'))?.needsAccount).toBe(false);
   });
 });
