@@ -26,7 +26,7 @@ export function AccountSection({ needsAccount, accountNote, accountSite }: Accou
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1 self-start py-2 text-base font-semibold text-teal-800 underline underline-offset-4 hover:text-teal-900"
         >
-          Buka {accountSite.name}
+          Urus akun di {accountSite.name}
           <ExternalLinkIcon />
           <span className="sr-only">(membuka tab baru)</span>
         </a>

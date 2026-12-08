@@ -26,7 +26,7 @@ export const seedServices: ServiceEntry[] = [
     modeNote:
       'Perekaman foto, sidik jari, dan iris mata harus dilakukan sendiri, tidak bisa diwakilkan.',
     needsAccount: false,
-    accountNote: 'Tidak perlu akun untuk datang ke kantor',
+    accountNote: 'Datang langsung ke kantor Dukcapil untuk perekaman.',
     sourceUrl: 'https://setkab.go.id/?p=145140',
     lastCheckedAt,
     channels: [
@@ -66,7 +66,7 @@ export const seedServices: ServiceEntry[] = [
     modeNote: null,
     needsAccount: true,
     accountNote:
-      'Perlu masuk (login) di situs Dukcapil Kota Makassar sebelum mengajukan',
+      'Masuk (login) di situs Dukcapil Kota Makassar sebelum mengajukan.',
     sourceUrl: 'https://dukcapil.makassarkota.go.id/layanan/akta-kelahiran',
     lastCheckedAt,
     channels: [
@@ -109,7 +109,7 @@ export const seedServices: ServiceEntry[] = [
     modeNote: null,
     needsAccount: true,
     accountNote:
-      'Lontara+ dan SP4N-LAPOR! sama-sama perlu akun. SP4N-LAPOR!: daftar dengan nama lengkap, email, dan kata sandi, dan bisa lapor secara anonim atau rahasia.',
+      'Lontara+ dan SP4N-LAPOR! sama-sama perlu akun. Lontara+ bisa masuk dengan Google atau email. Untuk SP4N-LAPOR!, daftar dengan nama lengkap, email, dan kata sandi. Laporan bisa dikirim secara anonim atau rahasia.',
     sourceUrl: 'https://sp4n.lapor.go.id/faq',
     lastCheckedAt,
     channels: [
@@ -150,7 +150,7 @@ export const seedServices: ServiceEntry[] = [
     modeNote: null,
     needsAccount: true,
     accountNote:
-      'Cari NISN atau NIK di situs SPMB untuk mendapat nama pengguna dan kata sandi, lalu login. Belum punya NISN: pilih Daftar Akun.',
+      'Cari NISN atau NIK di situs SPMB untuk mendapat nama pengguna dan kata sandi, lalu masuk (login). Jika belum punya NISN, pilih Daftar Akun.',
     sourceUrl: spmbUrl,
     lastCheckedAt,
     channels: [
