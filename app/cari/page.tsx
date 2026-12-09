@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Suspense } from 'react';
 import { SearchForm } from '@/components/search-form';
-import { searchServices } from '@/lib/search';
+import { getSearchOutcome } from '@/lib/search-outcome';
 import { getAllServices, type ServiceListItem } from '@/lib/services';
 
 export const metadata: Metadata = {
@@ -30,27 +30,47 @@ export default function SearchResultsPage({ searchParams }: PageProps<'/cari'>) 
 async function SearchResults({ searchParams }: Pick<PageProps<'/cari'>, 'searchParams'>) {
   const { q } = await searchParams;
   const query = (Array.isArray(q) ? q[0] : q) ?? '';
-  const results = searchServices(await getAllServices(), query);
+  const outcome = getSearchOutcome(await getAllServices(), query);
 
   return (
     <>
       <SearchForm defaultQuery={query} />
 
-      {results.length === 0 ? (
-        <p className="text-base text-slate-900">Layanan tidak ditemukan.</p>
-      ) : (
+      {outcome.matchFound ? (
         <>
-          <p className="text-base text-slate-600">{results.length} layanan ditemukan</p>
-          <ul className="flex flex-col gap-4">
-            {results.map((service) => (
-              <li key={service.slug}>
-                <ServiceCard service={service} />
-              </li>
-            ))}
-          </ul>
+          <p className="text-base text-slate-600">{outcome.matches.length} layanan ditemukan</p>
+          <ServiceList services={outcome.matches} />
         </>
+      ) : (
+        <NoMatch allServices={outcome.allServices} />
       )}
     </>
+  );
+}
+
+function NoMatch({ allServices }: { allServices: ServiceListItem[] }) {
+  return (
+    <>
+      <div className="flex flex-col gap-1">
+        <p className="text-base font-semibold text-slate-900">Layanan tidak ditemukan.</p>
+        <p className="text-base text-slate-700">
+          Coba kata lain, atau pilih dari layanan yang tersedia:
+        </p>
+      </div>
+      <ServiceList services={allServices} />
+    </>
+  );
+}
+
+function ServiceList({ services }: { services: ServiceListItem[] }) {
+  return (
+    <ul className="flex flex-col gap-4">
+      {services.map((service) => (
+        <li key={service.slug}>
+          <ServiceCard service={service} />
+        </li>
+      ))}
+    </ul>
   );
 }
 
