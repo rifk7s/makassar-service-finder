@@ -6,6 +6,13 @@ export type ServiceChannel = {
   url: string;
 };
 
+// An office a citizen visits in person, with that office's own opening hours.
+export type ServiceOffice = {
+  name: string;
+  address: string;
+  hours: string;
+};
+
 export type ServiceDetail = {
   slug: string;
   name: string;
@@ -15,6 +22,8 @@ export type ServiceDetail = {
   needsAccount: boolean;
   accountNote: string;
   channels: ServiceChannel[];
+  // Empty for online-only services.
+  offices: ServiceOffice[];
 };
 
 // One row per channel of the service. The channel fields are null when the
@@ -32,9 +41,12 @@ export type ServiceWithChannelRow = {
   channelUrl: string | null;
 };
 
-// Turns the joined rows of one service into the data the service page shows.
-// No rows means no service has the requested slug.
-export function toServiceDetail(rows: ServiceWithChannelRow[]): ServiceDetail | null {
+// Turns the joined rows of one service, and its office rows, into the data the
+// service page shows. No rows means no service has the requested slug.
+export function toServiceDetail(
+  rows: ServiceWithChannelRow[],
+  officeRows: ServiceOffice[],
+): ServiceDetail | null {
   const [firstRow] = rows;
   if (!firstRow) {
     return null;
@@ -61,5 +73,17 @@ export function toServiceDetail(rows: ServiceWithChannelRow[]): ServiceDetail | 
     needsAccount: firstRow.needsAccount,
     accountNote: firstRow.accountNote,
     channels: serviceChannels,
+    offices: officeRows.map((office) => ({
+      name: office.name,
+      address: office.address,
+      hours: office.hours,
+    })),
   };
+}
+
+// A Google Maps search link for the office, in the same format the Dukcapil
+// contact page uses (google.com/maps/search/?api=1&query=...).
+export function googleMapsSearchUrl(office: Pick<ServiceOffice, 'name' | 'address'>): string {
+  const query = `${office.name}, ${office.address}`;
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }

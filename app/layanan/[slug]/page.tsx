@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { AccountSection } from '@/components/account-section';
 import { DocumentsSection } from '@/components/documents-section';
 import { InPersonBadge } from '@/components/in-person-badge';
+import { OfficeSection } from '@/components/office-section';
 import { SourceSection } from '@/components/source-section';
 import type { ServiceChannel } from '@/lib/service-detail';
 import { getAllServices, getServiceBySlug } from '@/lib/services';
@@ -70,7 +71,7 @@ export default async function ServicePage({ params }: PageProps<'/layanan/[slug]
         accountSite={service.channels[0]}
       />
 
-      {/* S5: office section (address and opening hours) goes here. */}
+      <OfficeSection offices={service.offices} />
 
       <SourceSection slug={service.slug} />
     </main>
