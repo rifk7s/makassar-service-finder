@@ -1,6 +1,11 @@
 import { describe, expect, test } from 'vitest';
 import { seedServices } from '@/db/seed-data';
-import { toServiceDetail, type ServiceWithChannelRow } from '@/lib/service-detail';
+import {
+  googleMapsSearchUrl,
+  toServiceDetail,
+  type ServiceOffice,
+  type ServiceWithChannelRow,
+} from '@/lib/service-detail';
 
 // Builds the rows that the left-joined query in getServiceBySlug() returns,
 // using the seed data as the database content.
@@ -32,9 +37,18 @@ function joinedRowsFor(slug: string): ServiceWithChannelRow[] {
   }));
 }
 
+// Builds the rows that the offices query in getServiceBySlug() returns.
+function officeRowsFor(slug: string): ServiceOffice[] {
+  return seedServices.find((entry) => entry.slug === slug)?.offices ?? [];
+}
+
+function detailFor(slug: string) {
+  return toServiceDetail(joinedRowsFor(slug), officeRowsFor(slug));
+}
+
 describe('toServiceDetail', () => {
   test('MKS-7 acceptance: pengaduan names Lontara+ and SP4N-LAPOR, each with a description and an https link', () => {
-    const pengaduan = toServiceDetail(joinedRowsFor('pengaduan'));
+    const pengaduan = detailFor('pengaduan');
 
     expect(pengaduan?.channels.map((channel) => channel.name)).toEqual([
       'Lontara+ – Aduan Masyarakat',
@@ -48,7 +62,7 @@ describe('toServiceDetail', () => {
   });
 
   test('keeps the service fields the page shows', () => {
-    expect(toServiceDetail(joinedRowsFor('ktp-elektronik'))).toMatchObject({
+    expect(detailFor('ktp-elektronik')).toMatchObject({
       slug: 'ktp-elektronik',
       name: 'KTP Elektronik (KTP baru)',
       agency: 'Dukcapil Kota Makassar',
@@ -60,15 +74,15 @@ describe('toServiceDetail', () => {
     const [row] = joinedRowsFor('pengaduan');
     const rowWithoutChannel = { ...row, channelName: null, channelDescription: null, channelUrl: null };
 
-    expect(toServiceDetail([rowWithoutChannel])?.channels).toEqual([]);
+    expect(toServiceDetail([rowWithoutChannel], [])?.channels).toEqual([]);
   });
 
   test('an unknown slug returns nothing', () => {
-    expect(toServiceDetail(joinedRowsFor('xyz'))).toBeNull();
+    expect(detailFor('xyz')).toBeNull();
   });
 
   test('MKS-9 acceptance: daftar sekolah needs an account and links to the SPMB site', () => {
-    const daftarSekolah = toServiceDetail(joinedRowsFor('daftar-sekolah'));
+    const daftarSekolah = detailFor('daftar-sekolah');
 
     expect(daftarSekolah?.needsAccount).toBe(true);
     expect(daftarSekolah?.accountNote.trim()).not.toBe('');
@@ -79,6 +93,32 @@ describe('toServiceDetail', () => {
   });
 
   test('ktp-elektronik does not need an account', () => {
-    expect(toServiceDetail(joinedRowsFor('ktp-elektronik'))?.needsAccount).toBe(false);
+    expect(detailFor('ktp-elektronik')?.needsAccount).toBe(false);
+  });
+
+  test('MKS-10 acceptance: ktp-elektronik has the Dukcapil office with its own address and hours', () => {
+    expect(detailFor('ktp-elektronik')?.offices).toEqual([
+      {
+        name: 'Dinas Kependudukan dan Pencatatan Sipil Kota Makassar',
+        address: 'Jl. Teduh Bersinar, Gn. Sari, Kec. Rappocini, Kota Makassar 90221',
+        hours: 'Senin–Jumat 08.00–14.00 WITA, akhir pekan 08.00–12.00 WITA',
+      },
+    ]);
+  });
+
+  test('akta-kelahiran is online only and has no office', () => {
+    expect(detailFor('akta-kelahiran')?.offices).toEqual([]);
+  });
+});
+
+describe('googleMapsSearchUrl', () => {
+  test('searches Google Maps for the office name and address', () => {
+    const url = new URL(
+      googleMapsSearchUrl({ name: 'Kantor A', address: 'Jl. Contoh 1, Makassar' }),
+    );
+
+    expect(url.origin + url.pathname).toBe('https://www.google.com/maps/search/');
+    expect(url.searchParams.get('api')).toBe('1');
+    expect(url.searchParams.get('query')).toBe('Kantor A, Jl. Contoh 1, Makassar');
   });
 });

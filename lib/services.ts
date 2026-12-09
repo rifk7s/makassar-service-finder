@@ -1,7 +1,7 @@
 import { asc, eq } from 'drizzle-orm';
 import { cacheLife } from 'next/cache';
 import { db } from '@/db';
-import { channels, services } from '@/db/schema';
+import { channels, offices, services } from '@/db/schema';
 import type { SearchableService } from '@/lib/search';
 import { toServiceDetail, type ServiceDetail } from '@/lib/service-detail';
 import type { ServiceMode } from '@/lib/validate-service';
@@ -39,23 +39,36 @@ export async function getServiceBySlug(slug: string): Promise<ServiceDetail | nu
   'use cache';
   cacheLife('hours');
 
-  const rows = await db
-    .select({
-      slug: services.slug,
-      name: services.name,
-      agency: services.agency,
-      summary: services.summary,
-      mode: services.mode,
-      needsAccount: services.needsAccount,
-      accountNote: services.accountNote,
-      channelName: channels.name,
-      channelDescription: channels.description,
-      channelUrl: channels.url,
-    })
-    .from(services)
-    .leftJoin(channels, eq(channels.serviceId, services.id))
-    .where(eq(services.slug, slug))
-    .orderBy(asc(channels.id));
+  const [rows, officeRows] = await Promise.all([
+    db
+      .select({
+        slug: services.slug,
+        name: services.name,
+        agency: services.agency,
+        summary: services.summary,
+        mode: services.mode,
+        needsAccount: services.needsAccount,
+        accountNote: services.accountNote,
+        channelName: channels.name,
+        channelDescription: channels.description,
+        channelUrl: channels.url,
+      })
+      .from(services)
+      .leftJoin(channels, eq(channels.serviceId, services.id))
+      .where(eq(services.slug, slug))
+      .orderBy(asc(channels.id)),
+    // A separate query, so offices do not multiply the channel rows above.
+    db
+      .select({
+        name: offices.name,
+        address: offices.address,
+        hours: offices.hours,
+      })
+      .from(offices)
+      .innerJoin(services, eq(offices.serviceId, services.id))
+      .where(eq(services.slug, slug))
+      .orderBy(asc(offices.id)),
+  ]);
 
-  return toServiceDetail(rows);
+  return toServiceDetail(rows, officeRows);
 }
