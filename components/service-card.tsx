@@ -61,10 +61,12 @@ export function ServiceCard({
 // - 'two-then-four': home, 2 on a phone and 4 in one row on desktop
 // - 'two': no-result inside the centered column, 2 on every screen
 // - 'one': search results, one column of wide cards
+// - 'one-then-two': all services, wide cards on a phone and 2 per row from 768 px
 const gridColumnsByLayout = {
   'two-then-four': 'grid-cols-2 lg:grid-cols-4',
   two: 'grid-cols-2',
   one: 'grid-cols-1',
+  'one-then-two': 'grid-cols-1 md:grid-cols-2',
 } as const;
 
 export function ServiceCardList({
