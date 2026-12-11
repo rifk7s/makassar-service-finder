@@ -56,16 +56,11 @@ describe('search performance with 50 entries', () => {
 
     const sortedDurations = [...durationsMs].sort((a, b) => a - b);
     const p95Ms = percentile(sortedDurations, 0.95);
-    const maxMs = sortedDurations[sortedDurations.length - 1];
-
-    console.log(
-      `NFR1 search with ${ENTRY_COUNT} entries and ${queries.length} queries, p95 ${p95Ms.toFixed(3)} ms, max ${maxMs.toFixed(3)} ms`,
-    );
 
     expect(p95Ms).toBeLessThan(P95_LIMIT_MS);
   });
 
-  test('the query mix includes exact, partial and no-match searches', () => {
+  test('fake data gives exact, partial and no-match results', () => {
     const services = makeFakeServices(ENTRY_COUNT);
 
     expect(searchServices(services, 'kata utama 1')[0]?.slug).toBe('layanan-uji-1');
