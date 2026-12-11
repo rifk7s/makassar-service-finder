@@ -25,7 +25,22 @@ const publishedServices = [
   service('daftar-sekolah', 'Daftar Sekolah (SD/SMP)'),
 ];
 
-const alphabeticalSlugs = ['akta-kelahiran', 'daftar-sekolah', 'ktp-elektronik', 'pengaduan'];
+// True when a heading is more than one level below the heading before it,
+// for example an h3 after an h1. The first heading must be an h1.
+function headingLevelsSkip(container: HTMLElement) {
+  const levels = Array.from(container.querySelectorAll('h1, h2, h3, h4, h5, h6')).map((heading) =>
+    Number(heading.tagName[1]),
+  );
+  let previousLevel = 0;
+
+  for (const level of levels) {
+    if (level > previousLevel + 1) return true;
+    previousLevel = level;
+  }
+  return false;
+}
+
+const alphabeticalSlugs =['akta-kelahiran', 'daftar-sekolah', 'ktp-elektronik', 'pengaduan'];
 
 beforeEach(() => {
   getAllServices.mockResolvedValue(publishedServices);
@@ -57,13 +72,19 @@ describe('"Semua layanan" page', () => {
     const page = within(container);
 
     page.getByRole('heading', { level: 1, name: 'Semua layanan' });
-    expect(page.getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent)).toEqual([
+    expect(page.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent)).toEqual([
       'Akta Kelahiran Anak',
       'Daftar Sekolah (SD/SMP)',
       'KTP Elektronik (KTP baru)',
       'Pengaduan',
     ]);
     page.getByText('4 layanan tersedia');
+  });
+
+  test('heading levels do not skip a level', async () => {
+    const { container } = render(await AllServicesPage());
+
+    expect(headingLevelsSkip(container)).toBe(false);
   });
 
   test('each card links to its service page', async () => {
@@ -77,6 +98,12 @@ describe('"Semua layanan" page', () => {
 });
 
 describe('home page', () => {
+  test('heading levels do not skip a level', async () => {
+    const { container } = render(await HomePage());
+
+    expect(headingLevelsSkip(container)).toBe(false);
+  });
+
   test('"Lihat semua" next to "Layanan populer" opens /layanan', async () => {
     const { container } = render(await HomePage());
     const link = within(container).getByRole('link', { name: 'Lihat semua' });

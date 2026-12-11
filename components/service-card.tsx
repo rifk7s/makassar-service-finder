@@ -7,17 +7,25 @@ import type { ServiceListItem } from '@/lib/services';
 
 type ServiceCardVariant = 'compact' | 'detailed';
 
+// The card title is one level below the heading above the list. Home and /cari
+// have an h2 above the list, so the default is h3. /layanan has only an h1, so
+// it uses h2. The style is the same at each level.
+type CardHeadingLevel = 'h2' | 'h3';
+
 // One card is one link to the service page. "Lihat syarat" is text inside the
 // link, not a second link. The detailed variant (search results) also shows
 // the agency and the "Datang langsung" badge.
 export function ServiceCard({
   service,
   variant,
+  headingLevel = 'h3',
 }: {
   service: ServiceListItem;
   variant: ServiceCardVariant;
+  headingLevel?: CardHeadingLevel;
 }) {
   const showDetails = variant === 'detailed';
+  const CardHeading = headingLevel;
 
   return (
     <Link
@@ -35,7 +43,7 @@ export function ServiceCard({
             {service.agency}
           </span>
         )}
-        <h3
+        <CardHeading
           className={
             showDetails
               ? 'font-display text-xl font-semibold text-ink'
@@ -43,7 +51,7 @@ export function ServiceCard({
           }
         >
           {service.name}
-        </h3>
+        </CardHeading>
         <p className={showDetails ? 'text-base text-ink-muted' : 'text-sm font-semibold text-ink-muted'}>
           {service.summary}
         </p>
@@ -73,10 +81,12 @@ export function ServiceCardList({
   services,
   variant,
   columns,
+  headingLevel,
 }: {
   services: ServiceListItem[];
   variant: ServiceCardVariant;
   columns: keyof typeof gridColumnsByLayout;
+  headingLevel?: CardHeadingLevel;
 }) {
   const gridColumns = gridColumnsByLayout[columns];
 
@@ -84,7 +94,7 @@ export function ServiceCardList({
     <ul className={`grid gap-3 md:gap-4 ${gridColumns}`}>
       {services.map((service) => (
         <li key={service.slug}>
-          <ServiceCard service={service} variant={variant} />
+          <ServiceCard service={service} variant={variant} headingLevel={headingLevel} />
         </li>
       ))}
     </ul>
