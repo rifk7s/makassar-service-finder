@@ -19,6 +19,8 @@ export type ServiceDetail = {
   agency: string;
   summary: string;
   mode: ServiceMode;
+  // Extra note about the mode, for example why the citizen must come in person.
+  modeNote: string | null;
   needsAccount: boolean;
   accountNote: string;
   channels: ServiceChannel[];
@@ -34,6 +36,7 @@ export type ServiceWithChannelRow = {
   agency: string;
   summary: string;
   mode: string;
+  modeNote: string | null;
   needsAccount: boolean;
   accountNote: string;
   channelName: string | null;
@@ -70,6 +73,7 @@ export function toServiceDetail(
     summary: firstRow.summary,
     // Entries are checked by validateServiceEntry() before seeding.
     mode: firstRow.mode as ServiceMode,
+    modeNote: firstRow.modeNote,
     needsAccount: firstRow.needsAccount,
     accountNote: firstRow.accountNote,
     channels: serviceChannels,

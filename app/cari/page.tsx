@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { Suspense } from 'react';
 import { SearchForm } from '@/components/search-form';
+import { SearchResultsSkeleton } from '@/components/search-results-skeleton';
+import { ServiceCardList } from '@/components/service-card';
 import { getSearchOutcome } from '@/lib/search-outcome';
 import { getAllServices, type ServiceListItem } from '@/lib/services';
 
@@ -11,13 +12,17 @@ export const metadata: Metadata = {
 
 export default function SearchResultsPage({ searchParams }: PageProps<'/cari'>) {
   return (
-    <main className="flex flex-col gap-6">
+    <main className="flex flex-col gap-4 md:gap-6">
       <h1 className="sr-only">Hasil pencarian</h1>
       <Suspense
         fallback={
           <>
-            <SearchForm />
-            <p className="text-base text-slate-600">Memuat hasil…</p>
+            <div className={resultColumn}>
+              <SearchForm queryFromUrl />
+            </div>
+            <div className={resultColumn}>
+              <SearchResultsSkeleton />
+            </div>
           </>
         }
       >
@@ -27,6 +32,10 @@ export default function SearchResultsPage({ searchParams }: PageProps<'/cari'>) 
   );
 }
 
+// Search box, loading state, results and no-result all share one centered
+// reading column, so nothing gets wider when the results arrive.
+const resultColumn = 'mx-auto w-full max-w-3xl';
+
 async function SearchResults({ searchParams }: Pick<PageProps<'/cari'>, 'searchParams'>) {
   const { q } = await searchParams;
   const query = (Array.isArray(q) ? q[0] : q) ?? '';
@@ -34,13 +43,17 @@ async function SearchResults({ searchParams }: Pick<PageProps<'/cari'>, 'searchP
 
   return (
     <>
-      <SearchForm defaultQuery={query} />
+      <div className={resultColumn}>
+        <SearchForm defaultQuery={query} />
+      </div>
 
       {outcome.matchFound ? (
-        <>
-          <p className="text-base text-slate-600">{outcome.matches.length} layanan ditemukan</p>
-          <ServiceList services={outcome.matches} />
-        </>
+        <section aria-labelledby="jumlah-hasil" className={`flex flex-col gap-4 ${resultColumn}`}>
+          <h2 id="jumlah-hasil" className="text-base font-normal text-ink-muted">
+            {outcome.matches.length} layanan ditemukan
+          </h2>
+          <ServiceCardList services={outcome.matches} variant="detailed" columns="one" />
+        </section>
       ) : (
         <NoMatch allServices={outcome.allServices} />
       )}
@@ -50,46 +63,16 @@ async function SearchResults({ searchParams }: Pick<PageProps<'/cari'>, 'searchP
 
 function NoMatch({ allServices }: { allServices: ServiceListItem[] }) {
   return (
-    <>
-      <div className="flex flex-col gap-1">
-        <p className="text-base font-semibold text-slate-900">Layanan tidak ditemukan.</p>
-        <p className="text-base text-slate-700">
-          Coba kata lain, atau pilih dari layanan yang tersedia:
+    <section aria-labelledby="tidak-ditemukan" className={`flex flex-col gap-4 ${resultColumn}`}>
+      <div className="flex flex-col gap-1 rounded-xl border border-line bg-surface p-4 shadow-card md:p-6">
+        <h2 id="tidak-ditemukan" className="font-display text-section font-bold text-ink">
+          Layanan tidak ditemukan
+        </h2>
+        <p className="text-base text-ink-muted">
+          Coba kata lain, atau pilih salah satu layanan di bawah ini.
         </p>
       </div>
-      <ServiceList services={allServices} />
-    </>
-  );
-}
-
-function ServiceList({ services }: { services: ServiceListItem[] }) {
-  return (
-    <ul className="flex flex-col gap-4">
-      {services.map((service) => (
-        <li key={service.slug}>
-          <ServiceCard service={service} />
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function ServiceCard({ service }: { service: ServiceListItem }) {
-  return (
-    <Link
-      href={`/layanan/${service.slug}`}
-      className="flex flex-col gap-2 rounded-lg border border-slate-200 p-4 hover:border-teal-800 hover:bg-teal-50/50"
-    >
-      <span className="self-start rounded bg-slate-100 px-2 py-0.5 text-sm text-slate-700">
-        {service.agency}
-      </span>
-      <h2 className="text-xl font-semibold text-teal-800">{service.name}</h2>
-      <p className="text-base text-slate-700">{service.summary}</p>
-      {service.mode === 'in_person' && (
-        <span className="self-start rounded-full bg-teal-800 px-3 py-1 text-sm font-semibold text-white">
-          Datang langsung
-        </span>
-      )}
-    </Link>
+      <ServiceCardList services={allServices} variant="compact" columns="two" />
+    </section>
   );
 }

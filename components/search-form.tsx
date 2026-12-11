@@ -1,25 +1,45 @@
+import { faSpinner } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import Form from 'next/form';
+import { Suspense } from 'react';
+import { SearchInput } from '@/components/search-input';
+import { SearchInputFromUrl } from '@/components/search-input-from-url';
+import { SearchSubmitButton } from '@/components/search-submit-button';
 
-export function SearchForm({ defaultQuery = '' }: { defaultQuery?: string }) {
+// queryFromUrl: the search words are not known on the server (the loading state
+// of /cari), so a small client field reads them from the URL instead.
+export function SearchForm({
+  defaultQuery = '',
+  queryFromUrl = false,
+}: {
+  defaultQuery?: string;
+  queryFromUrl?: boolean;
+}) {
   return (
-    <Form action="/cari" className="flex gap-2" role="search">
+    <Form
+      action="/cari"
+      role="search"
+      className="flex w-full gap-1 rounded-xl border border-line bg-surface p-1 shadow-card has-[input:focus-visible]:border-brand has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-brand"
+    >
       <label htmlFor="q" className="sr-only">
         Cari layanan
       </label>
-      <input
-        id="q"
-        name="q"
-        type="search"
-        defaultValue={defaultQuery}
-        placeholder="Contoh: ktp, akta lahir, lapor"
-        className="min-h-12 w-full min-w-0 flex-1 rounded-lg border border-slate-300 px-4 text-base text-slate-900 placeholder:text-slate-500 focus:border-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-800/30"
+      {queryFromUrl ? (
+        <Suspense fallback={<SearchInput defaultQuery="" />}>
+          <SearchInputFromUrl />
+        </Suspense>
+      ) : (
+        <SearchInput defaultQuery={defaultQuery} />
+      )}
+      <SearchSubmitButton
+        spinner={
+          <FontAwesomeIcon
+            icon={faSpinner}
+            aria-hidden="true"
+            className="size-4 animate-spin motion-reduce:animate-none"
+          />
+        }
       />
-      <button
-        type="submit"
-        className="min-h-12 rounded-lg bg-teal-800 px-5 text-base font-semibold text-white hover:bg-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-800/40 focus:ring-offset-2"
-      >
-        Cari
-      </button>
     </Form>
   );
 }

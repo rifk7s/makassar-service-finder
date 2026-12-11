@@ -1,4 +1,5 @@
-import { ExternalLinkIcon } from '@/components/external-link-icon';
+import { DetailCard } from '@/components/detail-card';
+import { ExternalLinkLabel } from '@/components/external-link-label';
 import type { ServiceChannel } from '@/lib/service-detail';
 
 type AccountSectionProps = {
@@ -11,26 +12,28 @@ type AccountSectionProps = {
 // Says whether the citizen needs an account, and links to the site where they get it.
 export function AccountSection({ needsAccount, accountNote, accountSite }: AccountSectionProps) {
   return (
-    <section aria-labelledby="perlu-akun" className="flex flex-col gap-4">
-      <h2 id="perlu-akun" className="text-xl font-semibold text-slate-900">
-        Perlu akun?
-      </h2>
-      <p className="text-base font-semibold text-slate-900">
+    <DetailCard headingId="perlu-akun" heading="Perlu akun?">
+      <p
+        className={
+          needsAccount
+            ? 'self-start rounded-full bg-brand-soft px-3 py-1 text-sm font-semibold text-brand-strong'
+            : 'self-start rounded-full border border-line bg-page px-3 py-1 text-sm font-semibold text-ink'
+        }
+      >
         {needsAccount ? 'Ya, perlu akun' : 'Tidak perlu akun'}
       </p>
-      <p className="text-base text-slate-700">{accountNote}</p>
+      <p className="text-base text-ink-muted">{accountNote}</p>
       {needsAccount && accountSite && (
         <a
           href={accountSite.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 self-start py-2 text-base font-semibold text-teal-800 underline underline-offset-4 hover:text-teal-900"
+          className="min-h-11 self-start py-2.5 text-base font-semibold text-brand underline underline-offset-4 hover:text-brand-strong"
         >
-          Urus akun di {accountSite.name}
-          <ExternalLinkIcon />
+          <ExternalLinkLabel text={`Urus akun di ${accountSite.name}`} />
           <span className="sr-only">(membuka tab baru)</span>
         </a>
       )}
-    </section>
+    </DetailCard>
   );
 }

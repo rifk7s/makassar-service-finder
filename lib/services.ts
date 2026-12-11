@@ -47,6 +47,7 @@ export async function getServiceBySlug(slug: string): Promise<ServiceDetail | nu
         agency: services.agency,
         summary: services.summary,
         mode: services.mode,
+        modeNote: services.modeNote,
         needsAccount: services.needsAccount,
         accountNote: services.accountNote,
         channelName: channels.name,

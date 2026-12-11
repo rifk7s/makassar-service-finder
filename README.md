@@ -68,6 +68,26 @@ Makassar Service Finder lets a citizen type a need in plain words (for example "
   </tr>
 </table>
 
+## Demo
+
+Desktop at 1440 px on a preview deployment. The two searches are recorded with a slow network so the loading states are visible.
+
+**Home**
+
+<img width="960" alt="Home page with the search box, the service cards and the Cara pakai block" src="https://github.com/user-attachments/assets/cd3edca6-432e-42ca-abd0-c4ec7eee28f1" />
+
+**Search "ktp"** (the button shows a spinner, then the result)
+
+<img width="960" alt="Searching ktp, the Cari button shows a spinner, then the KTP result appears" src="https://github.com/user-attachments/assets/c44d49d9-c08d-45da-9b63-bded206eb45d" />
+
+**Search "sigma"** (a skeleton, then the no-result list)
+
+<img width="960" alt="Searching sigma, a loading skeleton, then Layanan tidak ditemukan with all services" src="https://github.com/user-attachments/assets/03db1b1e-a16d-4189-9b04-23e1d2fee35e" />
+
+**KTP service page**
+
+<img width="960" alt="KTP service page with how to apply, documents, account and office with opening hours" src="https://github.com/user-attachments/assets/bde9ef53-e58d-4dd3-ba58-b544726e0c3f" />
+
 ## Run locally
 
 <table>

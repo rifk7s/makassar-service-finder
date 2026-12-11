@@ -1,6 +1,77 @@
 @import "tailwindcss";
 
+/* Colors from the Figma file "Agile- MKS Service Finder". Components use these
+   tokens (bg-brand, text-ink, border-line ...), never raw hex values. */
+@theme {
+  /* Red: buttons, links, section labels, icons. */
+  --color-brand: #a8262b;
+  --color-brand-strong: #7a181c;
+  --color-brand-soft: #fbeaea;
+
+  /* Page and cards. */
+  --color-page: #f3f5f7;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8fafc;
+  --color-line: #e3e7ec;
+
+  /* Text. */
+  --color-ink: #1a2230;
+  --color-ink-muted: #5b6472;
+
+  /* Navy: footer and the site name only. */
+  --color-navy: #13243f;
+  --color-navy-muted: #cbd5e1;
+
+  /* "Datang langsung" badge. */
+  --color-inperson: #184e54;
+  --color-inperson-soft: #e6f4f5;
+  --color-inperson-line: #3e8a92;
+
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.05);
+
+  /* Type sizes from the Figma frames (Poppins headings). */
+  --text-title: 1.625rem;
+  --text-title--line-height: 2.125rem;
+  --text-title--letter-spacing: -0.3px;
+  --text-title-md: 2rem;
+  --text-title-md--line-height: 2.5rem;
+  --text-title-md--letter-spacing: -0.3px;
+  --text-title-lg: 2.25rem;
+  --text-title-lg--line-height: 2.75rem;
+  --text-title-lg--letter-spacing: -0.5px;
+  --text-section: 1.375rem;
+  --text-section--line-height: 1.75rem;
+  --text-section--letter-spacing: -0.2px;
+
+  /* Widths: the page container and the search box on desktop. */
+  --container-page: 1200px;
+  --container-search: 672px;
+}
+
+/* Fonts are loaded with next/font in app/layout.tsx. */
 @theme inline {
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-poppins);
+}
+
+@layer base {
+  /* Tailwind's reset gives buttons the arrow cursor. Every enabled control shows
+     the pointer, disabled controls show not-allowed. */
+  button:not(:disabled),
+  [role="button"],
+  summary,
+  select,
+  label[for] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  /* One visible focus ring for keyboard users on every link, button and field. */
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
 }
