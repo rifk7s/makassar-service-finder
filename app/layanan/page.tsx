@@ -23,7 +23,12 @@ export default async function AllServicesPage() {
         <p className="text-base text-ink-muted">{allServices.length} layanan tersedia</p>
       </div>
 
-      <ServiceCardList services={allServices} variant="detailed" columns="one-then-two" />
+      <ServiceCardList
+        services={allServices}
+        variant="detailed"
+        columns="one-then-two"
+        headingLevel="h2"
+      />
     </main>
   );
 }
