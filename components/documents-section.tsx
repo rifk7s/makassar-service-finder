@@ -1,22 +1,29 @@
+import { DetailCard } from '@/components/detail-card';
 import { getServiceDocuments } from '@/lib/service-documents';
 
 export async function DocumentsSection({ slug }: { slug: string }) {
   const serviceDocuments = await getServiceDocuments(slug);
 
   return (
-    <section aria-labelledby="yang-perlu-disiapkan" className="flex flex-col gap-4">
-      <h2 id="yang-perlu-disiapkan" className="text-xl font-semibold text-slate-900">
-        Yang perlu disiapkan
-      </h2>
+    <DetailCard headingId="dokumen-yang-perlu-disiapkan" heading="Dokumen yang perlu disiapkan">
       {serviceDocuments.length === 0 ? (
-        <p className="text-base text-slate-700">Daftar dokumen belum tersedia.</p>
+        <p className="text-base text-ink-muted">Daftar dokumen belum tersedia.</p>
       ) : (
-        <ul className="flex list-disc flex-col gap-2 pl-6 text-base text-slate-700 marker:text-teal-800">
-          {serviceDocuments.map((document) => (
-            <li key={document}>{document}</li>
+        <ol className="flex flex-col gap-2 text-base text-ink">
+          {serviceDocuments.map((document, index) => (
+            <li key={document} className="flex items-start gap-3">
+              {/* An empty square, like a checklist the citizen can tick off. */}
+              <span
+                aria-hidden="true"
+                className="mt-1 h-3.5 w-3.5 shrink-0 rounded-sm border-2 border-brand"
+              />
+              <span>
+                {index + 1}. {document}
+              </span>
+            </li>
           ))}
-        </ul>
+        </ol>
       )}
-    </section>
+    </DetailCard>
   );
 }

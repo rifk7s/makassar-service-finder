@@ -28,9 +28,9 @@ export function BackLink() {
     <Link
       href="/"
       onClick={goBackWhenPreviousPageIsOnThisSite}
-      className="self-start py-2 text-base font-semibold text-teal-800 underline underline-offset-4"
+      className="inline-flex min-h-11 items-center gap-1 self-start text-sm font-semibold text-brand hover:underline hover:underline-offset-4"
     >
-      ← Kembali
+      <span aria-hidden="true">←</span> Kembali
     </Link>
   );
 }

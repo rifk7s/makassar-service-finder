@@ -1,6 +1,7 @@
 import { formatIndonesianDate } from '@/lib/format-date';
 import { getServiceSource } from '@/lib/service-source';
 
+// The official source of the page content and the date the team last checked it.
 export async function SourceSection({ slug }: { slug: string }) {
   const source = await getServiceSource(slug);
   if (!source) {
@@ -8,14 +9,14 @@ export async function SourceSection({ slug }: { slug: string }) {
   }
 
   return (
-    <footer className="flex flex-col gap-2 rounded-lg border border-slate-200 bg-slate-50 p-4 text-base text-slate-700">
+    <footer className="flex flex-col gap-1 text-sm text-ink-muted">
       <p>
         Sumber:{' '}
         <a
           href={source.sourceUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="break-all font-semibold text-teal-800 underline underline-offset-4 hover:text-teal-900"
+          className="break-all font-semibold text-brand underline underline-offset-4 hover:text-brand-strong"
         >
           {source.sourceUrl}
           <span className="sr-only"> (membuka tab baru)</span>

@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { AccountSection } from '@/components/account-section';
+import { DetailCard } from '@/components/detail-card';
 import { DocumentsSection } from '@/components/documents-section';
+import { ExternalLinkIcon } from '@/components/external-link-icon';
 import { InPersonBadge } from '@/components/in-person-badge';
 import { OfficeSection } from '@/components/office-section';
 import { SourceSection } from '@/components/source-section';
@@ -37,31 +39,32 @@ export default async function ServicePage({ params }: PageProps<'/layanan/[slug]
     notFound();
   }
 
+  // A reading width column: the detail cards hold sentences, not a grid.
   return (
-    <main className="flex flex-col gap-8">
+    <main className="mx-auto flex w-full max-w-3xl flex-col gap-4 md:gap-5">
       <BackLink />
 
       <div className="flex flex-col gap-2">
-        <span className="self-start rounded bg-slate-100 px-2 py-0.5 text-sm text-slate-700">
+        <span className="text-xs font-bold uppercase tracking-wide text-brand">
           {service.agency}
         </span>
-        <h1 className="text-3xl font-bold leading-tight text-slate-900">{service.name}</h1>
-        <p className="text-base text-slate-700">{service.summary}</p>
+        <h1 className="font-display text-[1.625rem] leading-[2.125rem] font-bold tracking-[-0.3px] text-ink md:text-[2rem] md:leading-10">
+          {service.name}
+        </h1>
         {service.mode === 'in_person' && <InPersonBadge />}
+        <p className="text-base text-ink-muted">{service.summary}</p>
+        {service.modeNote && <p className="text-base text-ink-muted">{service.modeNote}</p>}
       </div>
 
-      <section aria-labelledby="cara-mengajukan" className="flex flex-col gap-4">
-        <h2 id="cara-mengajukan" className="text-xl font-semibold text-slate-900">
-          Cara mengajukan
-        </h2>
-        <ul className="flex flex-col gap-4">
+      <DetailCard headingId="cara-mengajukan" heading="Cara mengajukan">
+        <ul className="flex flex-col gap-3">
           {service.channels.map((channel) => (
             <li key={channel.url}>
               <ChannelCard channel={channel} />
             </li>
           ))}
         </ul>
-      </section>
+      </DetailCard>
 
       <DocumentsSection slug={service.slug} />
 
@@ -78,40 +81,22 @@ export default async function ServicePage({ params }: PageProps<'/layanan/[slug]
   );
 }
 
+// The red button is the main action of the page: it opens the official system.
 function ChannelCard({ channel }: { channel: ServiceChannel }) {
   return (
-    <div className="flex flex-col gap-2 rounded-lg border border-slate-200 p-4">
-      <h3 className="text-lg font-semibold text-slate-900">{channel.name}</h3>
-      <p className="text-base text-slate-700">{channel.description}</p>
+    <div className="flex flex-col gap-2 rounded-xl border border-line bg-surface-muted p-3 md:p-4">
+      <h3 className="font-display text-lg font-semibold text-ink">{channel.name}</h3>
+      <p className="text-sm font-semibold text-ink-muted">{channel.description}</p>
       <a
         href={channel.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-1 self-start py-2 text-base font-semibold text-teal-800 underline underline-offset-4 hover:text-teal-900"
+        className="mt-1 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-brand px-4 py-2 text-center text-base font-semibold text-white transition-colors hover:bg-brand-strong active:bg-brand-strong md:w-auto md:self-start"
       >
         Buka {channel.name}
         <ExternalLinkIcon />
         <span className="sr-only">(membuka tab baru)</span>
       </a>
     </div>
-  );
-}
-
-function ExternalLinkIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 20 20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="h-4 w-4"
-    >
-      <path d="M11 3h6v6" />
-      <path d="M17 3l-8 8" />
-      <path d="M15 12v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h4" />
-    </svg>
   );
 }

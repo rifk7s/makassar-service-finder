@@ -12,7 +12,7 @@ describe('OfficeSection', () => {
     const { container } = render(<OfficeSection offices={officesFor('ktp-elektronik')} />);
     const section = within(container);
 
-    section.getByRole('heading', { name: 'Kantor layanan' });
+    section.getByRole('heading', { name: 'Kantor dan jam layanan' });
     section.getByText('Dinas Kependudukan dan Pencatatan Sipil Kota Makassar');
     section.getByText('Senin–Jumat 08.00–14.00 WITA, akhir pekan 08.00–12.00 WITA');
 

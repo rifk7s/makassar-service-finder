@@ -2,7 +2,11 @@ import Form from 'next/form';
 
 export function SearchForm({ defaultQuery = '' }: { defaultQuery?: string }) {
   return (
-    <Form action="/cari" className="flex gap-2" role="search">
+    <Form
+      action="/cari"
+      role="search"
+      className="flex w-full gap-1 rounded-xl border border-line bg-surface p-1 shadow-card has-[input:focus-visible]:border-brand has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-brand"
+    >
       <label htmlFor="q" className="sr-only">
         Cari layanan
       </label>
@@ -12,11 +16,11 @@ export function SearchForm({ defaultQuery = '' }: { defaultQuery?: string }) {
         type="search"
         defaultValue={defaultQuery}
         placeholder="Contoh: ktp, akta lahir, lapor"
-        className="min-h-12 w-full min-w-0 flex-1 rounded-lg border border-slate-300 px-4 text-base text-slate-900 placeholder:text-slate-500 focus:border-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-800/30"
+        className="min-h-11 w-full min-w-0 flex-1 rounded-lg bg-transparent px-3 text-base text-ink placeholder:text-ink-muted focus-visible:outline-none md:min-h-12"
       />
       <button
         type="submit"
-        className="min-h-12 rounded-lg bg-teal-800 px-5 text-base font-semibold text-white hover:bg-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-800/40 focus:ring-offset-2"
+        className="min-h-11 shrink-0 rounded-lg bg-brand px-4 text-base font-semibold text-white transition-colors hover:bg-brand-strong active:bg-brand-strong md:min-h-12 md:px-6"
       >
         Cari
       </button>

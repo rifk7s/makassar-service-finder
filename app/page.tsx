@@ -1,36 +1,58 @@
-import Link from 'next/link';
 import { SearchForm } from '@/components/search-form';
+import { ServiceCardList } from '@/components/service-card';
+import { getAllServices } from '@/lib/services';
 
-const quickSearches = ['KTP', 'Akta Kelahiran', 'Pengaduan', 'Daftar Sekolah (SD/SMP)'];
+const howToUseSteps = [
+  'Cari layanan',
+  'Lihat syarat dan dokumen',
+  'Ajukan online atau datang ke kantor',
+];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const allServices = await getAllServices();
+
   return (
-    <main className="flex flex-col gap-8">
-      <h1 className="text-3xl font-bold leading-tight text-slate-900">
-        Cari layanan Kota Makassar
-      </h1>
+    <main className="flex flex-col gap-8 md:gap-10">
+      <div className="flex flex-col gap-5 md:items-center md:gap-6 md:pt-2 md:text-center">
+        <h1 className="font-display text-[1.625rem] leading-[2.125rem] font-bold tracking-[-0.3px] text-ink md:text-4xl md:leading-[2.75rem] md:tracking-[-0.5px]">
+          Cari layanan <span className="block text-brand md:inline">Kota Makassar</span>
+        </h1>
+        <div className="w-full md:max-w-[672px]">
+          <SearchForm />
+        </div>
+      </div>
 
-      <SearchForm />
+      <section aria-labelledby="layanan-populer" className="flex flex-col gap-4">
+        <h2
+          id="layanan-populer"
+          className="font-display text-[1.375rem] leading-7 font-bold tracking-[-0.2px] text-ink"
+        >
+          Layanan populer
+        </h2>
+        <ServiceCardList services={allServices} variant="compact" />
+      </section>
 
-      <ul className="grid grid-cols-2 gap-3">
-        {quickSearches.map((word) => (
-          <li key={word}>
-            <Link
-              href={{ pathname: '/cari', query: { q: word } }}
-              className="flex min-h-14 h-full items-center justify-center rounded-lg border border-teal-800 px-3 py-3 text-center text-base font-semibold text-teal-800 hover:bg-teal-50"
-            >
-              {word}
-            </Link>
-          </li>
-        ))}
-      </ul>
-
-      <Link
-        href="/layanan"
-        className="self-start py-2 text-base font-semibold text-teal-800 underline underline-offset-4"
+      <section
+        aria-labelledby="cara-pakai"
+        className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-4 shadow-card md:p-6"
       >
-        Lihat semua layanan
-      </Link>
+        <h2 id="cara-pakai" className="text-xs font-bold uppercase tracking-wide text-brand">
+          Cara pakai
+        </h2>
+        <ol className="flex flex-col gap-3 md:grid md:grid-cols-3 md:gap-6">
+          {howToUseSteps.map((step, index) => (
+            <li key={step} className="flex items-start gap-3 text-base text-ink">
+              <span
+                aria-hidden="true"
+                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-semibold text-white md:h-8 md:w-8"
+              >
+                {index + 1}
+              </span>
+              <span className="pt-0.5 md:pt-1">{step}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
     </main>
   );
 }

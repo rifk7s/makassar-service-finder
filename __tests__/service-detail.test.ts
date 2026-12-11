@@ -21,6 +21,7 @@ function joinedRowsFor(slug: string): ServiceWithChannelRow[] {
     agency: service.agency,
     summary: service.summary,
     mode: service.mode,
+    modeNote: service.modeNote,
     needsAccount: service.needsAccount,
     accountNote: service.accountNote,
   };
@@ -104,6 +105,13 @@ describe('toServiceDetail', () => {
         hours: 'Senin–Jumat 08.00–14.00 WITA, akhir pekan 08.00–12.00 WITA',
       },
     ]);
+  });
+
+  test('ktp-elektronik keeps its mode note, akta-kelahiran has none', () => {
+    expect(detailFor('ktp-elektronik')?.modeNote).toBe(
+      'Perekaman foto, sidik jari, dan iris mata harus dilakukan sendiri, tidak bisa diwakilkan.',
+    );
+    expect(detailFor('akta-kelahiran')?.modeNote).toBeNull();
   });
 
   test('akta-kelahiran is online only and has no office', () => {

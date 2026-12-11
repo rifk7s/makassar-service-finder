@@ -1,3 +1,4 @@
+import { DetailCard } from '@/components/detail-card';
 import { ExternalLinkIcon } from '@/components/external-link-icon';
 import { googleMapsSearchUrl, type ServiceOffice } from '@/lib/service-detail';
 
@@ -9,37 +10,34 @@ export function OfficeSection({ offices }: { offices: ServiceOffice[] }) {
   }
 
   return (
-    <section aria-labelledby="kantor-layanan" className="flex flex-col gap-4">
-      <h2 id="kantor-layanan" className="text-xl font-semibold text-slate-900">
-        Kantor layanan
-      </h2>
+    <DetailCard headingId="kantor-dan-jam-layanan" heading="Kantor dan jam layanan">
       <ul className="flex flex-col gap-4">
         {offices.map((office) => (
           <li key={`${office.name} ${office.address}`}>
-            <OfficeCard office={office} />
+            <OfficeDetails office={office} />
           </li>
         ))}
       </ul>
-    </section>
+    </DetailCard>
   );
 }
 
-function OfficeCard({ office }: { office: ServiceOffice }) {
+function OfficeDetails({ office }: { office: ServiceOffice }) {
   return (
-    <div className="flex flex-col gap-2 rounded-lg border border-slate-200 p-4">
-      <h3 className="text-lg font-semibold text-slate-900">{office.name}</h3>
+    <div className="flex flex-col gap-2">
+      <h3 className="font-display text-lg font-semibold text-ink">{office.name}</h3>
       <a
         href={googleMapsSearchUrl(office)}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-1 self-start py-2 text-base font-semibold text-teal-800 underline underline-offset-4 hover:text-teal-900"
+        className="inline-flex items-center gap-1 self-start text-base text-brand underline underline-offset-4 hover:text-brand-strong"
       >
         {office.address}
         <ExternalLinkIcon />
         <span className="sr-only">(buka di Google Maps, tab baru)</span>
       </a>
-      <p className="text-base text-slate-700">
-        <span className="font-semibold text-slate-900">Jam buka:</span> {office.hours}
+      <p className="border-t border-line pt-3 text-base text-ink">
+        <span className="font-semibold">Jam buka:</span> {office.hours}
       </p>
     </div>
   );
