@@ -28,7 +28,7 @@ export function AccountSection({ needsAccount, accountNote, accountSite }: Accou
           href={accountSite.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 self-start py-2 text-base font-semibold text-brand underline underline-offset-4 hover:text-brand-strong"
+          className="min-h-11 self-start py-2.5 text-base font-semibold text-brand underline underline-offset-4 hover:text-brand-strong"
         >
           Urus akun di {accountSite.name}
           <ExternalLinkIcon />

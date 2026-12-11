@@ -10,7 +10,8 @@ export function ExternalLinkIcon() {
       strokeWidth="1.75"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="h-4 w-4"
+      // Inline, so it stays after the last word when the link text wraps.
+      className="ml-1 inline-block h-4 w-4 align-[-0.125em]"
     >
       <path d="M11 3h6v6" />
       <path d="M17 3l-8 8" />

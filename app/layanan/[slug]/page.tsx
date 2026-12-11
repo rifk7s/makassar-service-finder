@@ -91,7 +91,7 @@ function ChannelCard({ channel }: { channel: ServiceChannel }) {
         href={channel.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-1 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-brand px-4 py-2 text-center text-base font-semibold text-white transition-colors hover:bg-brand-strong active:bg-brand-strong md:w-auto md:self-start"
+        className="mt-1 block min-h-11 w-full rounded-lg bg-brand px-4 py-2.5 text-center text-base font-semibold text-white transition-colors hover:bg-brand-strong active:bg-brand-strong md:w-fit md:self-start"
       >
         Buka {channel.name}
         <ExternalLinkIcon />

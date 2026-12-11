@@ -30,7 +30,7 @@ function OfficeDetails({ office }: { office: ServiceOffice }) {
         href={googleMapsSearchUrl(office)}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-1 self-start text-base text-brand underline underline-offset-4 hover:text-brand-strong"
+        className="min-h-11 self-start py-2.5 text-base text-brand underline underline-offset-4 hover:text-brand-strong"
       >
         {office.address}
         <ExternalLinkIcon />
