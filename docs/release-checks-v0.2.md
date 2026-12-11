@@ -17,7 +17,7 @@ Fill in Result, Pass/Fail and Date while running each check.
 | `/` Lighthouse accessibility and keyboard check | Score of at least 90 and all actions work by keyboard | Lighthouse 100 (mobile), keyboard OK | Pass | 11 Dec 2026 |
 | `/cari?q=ktp` Lighthouse accessibility and keyboard check | Score of at least 90 and all actions work by keyboard | Lighthouse 100 (mobile), keyboard OK | Pass | 11 Dec 2026 |
 | `/cari?q=paspor` Lighthouse accessibility and keyboard check | Score of at least 90 and all actions work by keyboard | Lighthouse 100 (mobile), keyboard OK | Pass | 11 Dec 2026 |
-| `/layanan` Lighthouse accessibility and keyboard check | Score of at least 90 and all actions work by keyboard | Lighthouse 98 (mobile), heading-order audit fails, see Bug MKS-XX, keyboard OK | Pass | 11 Dec 2026 |
+| `/layanan` Lighthouse accessibility and keyboard check | Score of at least 90 and all actions work by keyboard | LLighthouse 100 (mobile), keyboard OK. Fail, fixed in MKS-49, now Pass | Pass | 11 Dec 2026 |
 | `/layanan/ktp-elektronik` Lighthouse accessibility and keyboard check | Score of at least 90 and all actions work by keyboard | Lighthouse 100 (mobile), keyboard OK | Pass | 11 Dec 2026 |
 | `/layanan/akta-kelahiran` Lighthouse accessibility and keyboard check | Score of at least 90 and all actions work by keyboard | Lighthouse 100 (mobile), keyboard OK | Pass | 11 Dec 2026 |
 | `/layanan/pengaduan` Lighthouse accessibility and keyboard check | Score of at least 90 and all actions work by keyboard | Lighthouse 100 (mobile), keyboard OK | Pass | 11 Dec 2026 |
