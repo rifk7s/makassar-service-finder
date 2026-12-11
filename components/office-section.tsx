@@ -1,7 +1,7 @@
 import { faClock } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { DetailCard } from '@/components/detail-card';
-import { ExternalLinkIcon } from '@/components/external-link-icon';
+import { ExternalLinkLabel } from '@/components/external-link-label';
 import { googleMapsSearchUrl, type ServiceOffice } from '@/lib/service-detail';
 
 // Where to go in person, with each office's own opening hours.
@@ -34,8 +34,7 @@ function OfficeDetails({ office }: { office: ServiceOffice }) {
         rel="noopener noreferrer"
         className="min-h-11 self-start py-2.5 text-base text-brand underline underline-offset-4 hover:text-brand-strong"
       >
-        {office.address}
-        <ExternalLinkIcon />
+        <ExternalLinkLabel text={office.address} />
         <span className="sr-only">(buka di Google Maps, tab baru)</span>
       </a>
       <p className="flex items-start gap-2 border-t border-line pt-3 text-base text-ink">

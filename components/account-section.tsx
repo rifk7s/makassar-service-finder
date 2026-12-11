@@ -1,5 +1,5 @@
 import { DetailCard } from '@/components/detail-card';
-import { ExternalLinkIcon } from '@/components/external-link-icon';
+import { ExternalLinkLabel } from '@/components/external-link-label';
 import type { ServiceChannel } from '@/lib/service-detail';
 
 type AccountSectionProps = {
@@ -30,8 +30,7 @@ export function AccountSection({ needsAccount, accountNote, accountSite }: Accou
           rel="noopener noreferrer"
           className="min-h-11 self-start py-2.5 text-base font-semibold text-brand underline underline-offset-4 hover:text-brand-strong"
         >
-          Urus akun di {accountSite.name}
-          <ExternalLinkIcon />
+          <ExternalLinkLabel text={`Urus akun di ${accountSite.name}`} />
           <span className="sr-only">(membuka tab baru)</span>
         </a>
       )}

@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation';
 import { AccountSection } from '@/components/account-section';
 import { DetailCard } from '@/components/detail-card';
 import { DocumentsSection } from '@/components/documents-section';
-import { ExternalLinkIcon } from '@/components/external-link-icon';
+import { ExternalLinkLabel } from '@/components/external-link-label';
 import { InPersonBadge } from '@/components/in-person-badge';
 import { OfficeSection } from '@/components/office-section';
 import { SourceSection } from '@/components/source-section';
@@ -108,8 +108,7 @@ function ChannelCard({ channel }: { channel: ServiceChannel }) {
         rel="noopener noreferrer"
         className="mt-1 block min-h-11 w-full rounded-lg bg-brand px-4 py-2.5 text-center text-base font-semibold text-white transition-colors hover:bg-brand-strong active:bg-brand-strong md:w-fit md:self-start"
       >
-        Buka {channel.name}
-        <ExternalLinkIcon />
+        <ExternalLinkLabel text={`Buka ${channel.name}`} />
         <span className="sr-only">(membuka tab baru)</span>
       </a>
     </div>
