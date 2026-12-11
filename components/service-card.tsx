@@ -57,16 +57,26 @@ export function ServiceCard({
   );
 }
 
-// Home and the no-result page: 2 columns on a phone, 4 in one row on desktop.
-// Search results: one column of wide cards, inside the centered result column.
+// How many cards sit side by side:
+// - 'two-then-four': home, 2 on a phone and 4 in one row on desktop
+// - 'two': no-result inside the centered column, 2 on every screen
+// - 'one': search results, one column of wide cards
+const gridColumnsByLayout = {
+  'two-then-four': 'grid-cols-2 lg:grid-cols-4',
+  two: 'grid-cols-2',
+  one: 'grid-cols-1',
+} as const;
+
 export function ServiceCardList({
   services,
   variant,
+  columns,
 }: {
   services: ServiceListItem[];
   variant: ServiceCardVariant;
+  columns: keyof typeof gridColumnsByLayout;
 }) {
-  const gridColumns = variant === 'compact' ? 'grid-cols-2 lg:grid-cols-4' : 'grid-cols-1';
+  const gridColumns = gridColumnsByLayout[columns];
 
   return (
     <ul className={`grid gap-3 md:gap-4 ${gridColumns}`}>

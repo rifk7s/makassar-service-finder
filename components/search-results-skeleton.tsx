@@ -1,8 +1,10 @@
-// Shown while the search results stream in. It has the same shape as the real
-// result list (count line, then wide result cards), so nothing jumps when the
-// results arrive. The gray blocks are hidden from screen readers. The status
-// text says what is loading.
-export function SearchResultsSkeleton({ cardCount = 2 }: { cardCount?: number }) {
+// Shown while the search results stream in: the count line and one result card,
+// in the same column as the results. One card only, so it does not promise a
+// number of results. Block heights follow the real result card (icon row 40 px,
+// agency 16, title 28, summary 24, "Lihat syarat" 20), so the card is the same
+// height. The gray blocks are hidden from screen readers. The status text says
+// what is loading.
+export function SearchResultsSkeleton() {
   return (
     <div className="flex flex-col gap-4">
       <p role="status" className="sr-only">
@@ -10,13 +12,7 @@ export function SearchResultsSkeleton({ cardCount = 2 }: { cardCount?: number })
       </p>
       <div aria-hidden="true" className="flex flex-col gap-4">
         <SkeletonBlock className="h-6 w-40" />
-        <ul className="grid grid-cols-1 gap-3 md:gap-4">
-          {Array.from({ length: cardCount }, (_, index) => (
-            <li key={index}>
-              <ResultCardSkeleton />
-            </li>
-          ))}
-        </ul>
+        <ResultCardSkeleton />
       </div>
     </div>
   );
@@ -29,7 +25,7 @@ function ResultCardSkeleton() {
         <SkeletonBlock className="size-10 rounded-full" />
         <SkeletonBlock className="h-7 w-36 rounded-full" />
       </div>
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-1">
         <SkeletonBlock className="h-4 w-44" />
         <SkeletonBlock className="h-7 w-64 max-w-full" />
         <SkeletonBlock className="h-6 w-80 max-w-full" />

@@ -1,9 +1,20 @@
 import { faSpinner } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import Form from 'next/form';
+import { Suspense } from 'react';
+import { SearchInput } from '@/components/search-input';
+import { SearchInputFromUrl } from '@/components/search-input-from-url';
 import { SearchSubmitButton } from '@/components/search-submit-button';
 
-export function SearchForm({ defaultQuery = '' }: { defaultQuery?: string }) {
+// queryFromUrl: the search words are not known on the server (the loading state
+// of /cari), so a small client field reads them from the URL instead.
+export function SearchForm({
+  defaultQuery = '',
+  queryFromUrl = false,
+}: {
+  defaultQuery?: string;
+  queryFromUrl?: boolean;
+}) {
   return (
     <Form
       action="/cari"
@@ -13,14 +24,13 @@ export function SearchForm({ defaultQuery = '' }: { defaultQuery?: string }) {
       <label htmlFor="q" className="sr-only">
         Cari layanan
       </label>
-      <input
-        id="q"
-        name="q"
-        type="search"
-        defaultValue={defaultQuery}
-        placeholder="Contoh: ktp, akta lahir, lapor"
-        className="min-h-11 w-full min-w-0 flex-1 rounded-lg bg-transparent px-3 text-base text-ink placeholder:text-ink-muted focus-visible:outline-none md:min-h-12"
-      />
+      {queryFromUrl ? (
+        <Suspense fallback={<SearchInput defaultQuery="" />}>
+          <SearchInputFromUrl />
+        </Suspense>
+      ) : (
+        <SearchInput defaultQuery={defaultQuery} />
+      )}
       <SearchSubmitButton
         spinner={
           <FontAwesomeIcon

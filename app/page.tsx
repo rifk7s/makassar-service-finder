@@ -29,7 +29,7 @@ export default async function HomePage() {
         >
           Layanan populer
         </h2>
-        <ServiceCardList services={allServices} variant="compact" />
+        <ServiceCardList services={allServices} variant="compact" columns="two-then-four" />
       </section>
 
       <section

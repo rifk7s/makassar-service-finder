@@ -46,11 +46,17 @@ describe('SearchResultsSkeleton', () => {
     const skeleton = within(container);
 
     expect(skeleton.getByRole('status').textContent).toBe('Memuat hasil pencarian');
-    expect(container.querySelector('[aria-hidden="true"] ul')?.children).toHaveLength(2);
+    expect(container.querySelector('[aria-hidden="true"]')).not.toBeNull();
+  });
+
+  test('shows one card only, so it does not promise a number of results', () => {
+    const { container } = render(<SearchResultsSkeleton />);
+
+    expect(container.querySelectorAll('.rounded-xl')).toHaveLength(1);
   });
 
   test('the pulse stops when the user turned animations off', () => {
-    const { container } = render(<SearchResultsSkeleton cardCount={1} />);
+    const { container } = render(<SearchResultsSkeleton />);
     const blocks = container.querySelectorAll('.animate-pulse');
 
     expect(blocks.length).toBeGreaterThan(0);
