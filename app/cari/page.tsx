@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { SearchForm } from '@/components/search-form';
+import { SearchResultsSkeleton } from '@/components/search-results-skeleton';
 import { ServiceCardList } from '@/components/service-card';
 import { getSearchOutcome } from '@/lib/search-outcome';
 import { getAllServices, type ServiceListItem } from '@/lib/services';
@@ -17,7 +18,9 @@ export default function SearchResultsPage({ searchParams }: PageProps<'/cari'>) 
         fallback={
           <>
             <SearchBox />
-            <p className="text-base text-ink-muted">Memuat hasil…</p>
+            <div className={resultColumn}>
+              <SearchResultsSkeleton />
+            </div>
           </>
         }
       >

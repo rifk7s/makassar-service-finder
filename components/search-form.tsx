@@ -1,4 +1,7 @@
+import { faSpinner } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import Form from 'next/form';
+import { SearchSubmitButton } from '@/components/search-submit-button';
 
 export function SearchForm({ defaultQuery = '' }: { defaultQuery?: string }) {
   return (
@@ -18,12 +21,15 @@ export function SearchForm({ defaultQuery = '' }: { defaultQuery?: string }) {
         placeholder="Contoh: ktp, akta lahir, lapor"
         className="min-h-11 w-full min-w-0 flex-1 rounded-lg bg-transparent px-3 text-base text-ink placeholder:text-ink-muted focus-visible:outline-none md:min-h-12"
       />
-      <button
-        type="submit"
-        className="min-h-11 shrink-0 rounded-lg bg-brand px-4 text-base font-semibold text-white transition-colors hover:bg-brand-strong active:bg-brand-strong md:min-h-12 md:px-6"
-      >
-        Cari
-      </button>
+      <SearchSubmitButton
+        spinner={
+          <FontAwesomeIcon
+            icon={faSpinner}
+            aria-hidden="true"
+            className="size-4 animate-spin motion-reduce:animate-none"
+          />
+        }
+      />
     </Form>
   );
 }
