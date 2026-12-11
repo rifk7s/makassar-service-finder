@@ -2,8 +2,6 @@
 
 Site: makassar-service-finder.vercel.app
 
-Fill in Result, Pass/Fail and Date while running each check.
-
 ## NFR1 Search speed
 
 | Check | Target | Result | Pass/Fail | Date |
@@ -17,7 +15,7 @@ Fill in Result, Pass/Fail and Date while running each check.
 | `/` Lighthouse accessibility and keyboard check | Score of at least 90 and all actions work by keyboard | Lighthouse 100 (mobile), keyboard OK | Pass | 11 Dec 2026 |
 | `/cari?q=ktp` Lighthouse accessibility and keyboard check | Score of at least 90 and all actions work by keyboard | Lighthouse 100 (mobile), keyboard OK | Pass | 11 Dec 2026 |
 | `/cari?q=paspor` Lighthouse accessibility and keyboard check | Score of at least 90 and all actions work by keyboard | Lighthouse 100 (mobile), keyboard OK | Pass | 11 Dec 2026 |
-| `/layanan` Lighthouse accessibility and keyboard check | Score of at least 90 and all actions work by keyboard | LLighthouse 100 (mobile), keyboard OK. Fail, fixed in MKS-49, now Pass | Pass | 11 Dec 2026 |
+| `/layanan` Lighthouse accessibility and keyboard check | Score of at least 90 and all actions work by keyboard | Lighthouse 98 at first (heading-order), fixed in PR #12, now 100 (mobile), keyboard OK | Pass | 11 Dec 2026 |
 | `/layanan/ktp-elektronik` Lighthouse accessibility and keyboard check | Score of at least 90 and all actions work by keyboard | Lighthouse 100 (mobile), keyboard OK | Pass | 11 Dec 2026 |
 | `/layanan/akta-kelahiran` Lighthouse accessibility and keyboard check | Score of at least 90 and all actions work by keyboard | Lighthouse 100 (mobile), keyboard OK | Pass | 11 Dec 2026 |
 | `/layanan/pengaduan` Lighthouse accessibility and keyboard check | Score of at least 90 and all actions work by keyboard | Lighthouse 100 (mobile), keyboard OK | Pass | 11 Dec 2026 |
@@ -59,10 +57,10 @@ Main word and 2 variants per service, taken from `db/seed-data.ts`.
 
 | Check | Target | Result | Pass/Fail | Date |
 | --- | --- | --- | --- | --- |
-| Home to `/layanan/ktp-elektronik` | 2 clicks or fewer | 2 clicks (home quick button, then the service card) | Pass | 11 Dec 2026 |
-| Home to `/layanan/akta-kelahiran` | 2 clicks or fewer | 2 clicks (home quick button, then the service card) | Pass | 11 Dec 2026 |
-| Home to `/layanan/pengaduan` | 2 clicks or fewer | 2 clicks (home quick button, then the service card) | Pass | 11 Dec 2026 |
-| Home to `/layanan/daftar-sekolah` | 2 clicks or fewer | 2 clicks (home quick button, then the service card) | Pass | 11 Dec 2026 |
+| Home to `/layanan/ktp-elektronik` | 2 clicks or fewer | 1 click (service card on home) | Pass | 11 Dec 2026 |
+| Home to `/layanan/akta-kelahiran` | 2 clicks or fewer | 1 click (service card on home) | Pass | 11 Dec 2026 |
+| Home to `/layanan/pengaduan` | 2 clicks or fewer | 1 click (service card on home) | Pass | 11 Dec 2026 |
+| Home to `/layanan/daftar-sekolah` | 2 clicks or fewer | 1 click (service card on home) | Pass | 11 Dec 2026 |
 
 ## Account need
 
