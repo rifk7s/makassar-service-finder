@@ -14,10 +14,10 @@ export default async function HomePage() {
   return (
     <main className="flex flex-col gap-8 md:gap-10">
       <div className="flex flex-col gap-5 md:items-center md:gap-6 md:pt-2 md:text-center">
-        <h1 className="font-display text-[1.625rem] leading-[2.125rem] font-bold tracking-[-0.3px] text-ink md:text-4xl md:leading-[2.75rem] md:tracking-[-0.5px]">
+        <h1 className="font-display text-title font-bold text-ink md:text-title-lg">
           Cari layanan <span className="block text-brand md:inline">Kota Makassar</span>
         </h1>
-        <div className="w-full md:max-w-[672px]">
+        <div className="w-full md:max-w-search">
           <SearchForm />
         </div>
       </div>
@@ -25,7 +25,7 @@ export default async function HomePage() {
       <section aria-labelledby="layanan-populer" className="flex flex-col gap-4">
         <h2
           id="layanan-populer"
-          className="font-display text-[1.375rem] leading-7 font-bold tracking-[-0.2px] text-ink"
+          className="font-display text-section font-bold text-ink"
         >
           Layanan populer
         </h2>

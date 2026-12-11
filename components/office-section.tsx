@@ -1,3 +1,5 @@
+import { faClock } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { DetailCard } from '@/components/detail-card';
 import { ExternalLinkIcon } from '@/components/external-link-icon';
 import { googleMapsSearchUrl, type ServiceOffice } from '@/lib/service-detail';
@@ -36,8 +38,11 @@ function OfficeDetails({ office }: { office: ServiceOffice }) {
         <ExternalLinkIcon />
         <span className="sr-only">(buka di Google Maps, tab baru)</span>
       </a>
-      <p className="border-t border-line pt-3 text-base text-ink">
-        <span className="font-semibold">Jam buka:</span> {office.hours}
+      <p className="flex items-start gap-2 border-t border-line pt-3 text-base text-ink">
+        <FontAwesomeIcon icon={faClock} aria-hidden="true" className="mt-1 size-4 shrink-0 text-brand" />
+        <span>
+          <span className="font-semibold">Jam buka:</span> {office.hours}
+        </span>
       </p>
     </div>
   );

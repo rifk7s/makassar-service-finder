@@ -1,3 +1,5 @@
+import { faArrowRight } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import Link from 'next/link';
 import { InPersonBadge } from '@/components/in-person-badge';
 import { ServiceIcon } from '@/components/service-icon';
@@ -47,15 +49,16 @@ export function ServiceCard({
         </p>
       </div>
 
-      <span className="mt-auto pt-1 text-sm font-semibold text-brand">
-        Lihat syarat <span aria-hidden="true">→</span>
+      <span className="mt-auto inline-flex items-center gap-1.5 pt-1 text-sm font-semibold text-brand">
+        Lihat syarat
+        <FontAwesomeIcon icon={faArrowRight} aria-hidden="true" className="size-3" />
       </span>
     </Link>
   );
 }
 
 // Home and the no-result page: 2 columns on a phone, 4 in one row on desktop.
-// Search results: 1 column on a phone, then 2 and 3 as the screen gets wider.
+// Search results: one column of wide cards, inside the centered result column.
 export function ServiceCardList({
   services,
   variant,
@@ -63,10 +66,7 @@ export function ServiceCardList({
   services: ServiceListItem[];
   variant: ServiceCardVariant;
 }) {
-  const gridColumns =
-    variant === 'compact'
-      ? 'grid-cols-2 lg:grid-cols-4'
-      : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3';
+  const gridColumns = variant === 'compact' ? 'grid-cols-2 lg:grid-cols-4' : 'grid-cols-1';
 
   return (
     <ul className={`grid gap-3 md:gap-4 ${gridColumns}`}>

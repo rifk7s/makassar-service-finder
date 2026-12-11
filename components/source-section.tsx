@@ -1,5 +1,6 @@
 import { formatIndonesianDate } from '@/lib/format-date';
 import { getServiceSource } from '@/lib/service-source';
+import { sourceDomain } from '@/lib/source-domain';
 
 // The official source of the page content and the date the team last checked it.
 export async function SourceSection({ slug }: { slug: string }) {
@@ -16,10 +17,10 @@ export async function SourceSection({ slug }: { slug: string }) {
           href={source.sourceUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="break-all font-semibold text-brand underline underline-offset-4 hover:text-brand-strong"
+          className="font-semibold text-brand underline underline-offset-4 hover:text-brand-strong"
         >
-          {source.sourceUrl}
-          <span className="sr-only"> (membuka tab baru)</span>
+          {sourceDomain(source.sourceUrl)}
+          <span className="sr-only"> (membuka halaman sumber di tab baru)</span>
         </a>
       </p>
       <p>

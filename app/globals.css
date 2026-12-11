@@ -28,6 +28,24 @@
   --color-inperson-line: #3e8a92;
 
   --shadow-card: 0 1px 2px rgb(0 0 0 / 0.05);
+
+  /* Type sizes from the Figma frames (Poppins headings). */
+  --text-title: 1.625rem;
+  --text-title--line-height: 2.125rem;
+  --text-title--letter-spacing: -0.3px;
+  --text-title-md: 2rem;
+  --text-title-md--line-height: 2.5rem;
+  --text-title-md--letter-spacing: -0.3px;
+  --text-title-lg: 2.25rem;
+  --text-title-lg--line-height: 2.75rem;
+  --text-title-lg--letter-spacing: -0.5px;
+  --text-section: 1.375rem;
+  --text-section--line-height: 1.75rem;
+  --text-section--letter-spacing: -0.2px;
+
+  /* Widths: the page container and the search box on desktop. */
+  --container-page: 1200px;
+  --container-search: 672px;
 }
 
 /* Fonts are loaded with next/font in app/layout.tsx. */

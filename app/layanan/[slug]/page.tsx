@@ -1,3 +1,5 @@
+import { faArrowLeft } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { AccountSection } from '@/components/account-section';
@@ -39,44 +41,57 @@ export default async function ServicePage({ params }: PageProps<'/layanan/[slug]
     notFound();
   }
 
-  // A reading width column: the detail cards hold sentences, not a grid.
+  // One column on phones and tablets. From 1024 px two columns: what to do and
+  // what to bring on the left, account and office on the right. The DOM order
+  // is left column first, so reading and Tab order follow the visual order.
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-col gap-4 md:gap-5">
-      <BackLink />
+    <main className="flex flex-col gap-4 md:gap-5">
+      <BackLink icon={<FontAwesomeIcon icon={faArrowLeft} aria-hidden="true" className="size-3" />} />
 
-      <div className="flex flex-col gap-2">
+      <div className="flex max-w-3xl flex-col gap-2">
         <span className="text-xs font-bold uppercase tracking-wide text-brand">
           {service.agency}
         </span>
-        <h1 className="font-display text-[1.625rem] leading-[2.125rem] font-bold tracking-[-0.3px] text-ink md:text-[2rem] md:leading-10">
+        <h1 className="font-display text-title font-bold text-ink md:text-title-md">
           {service.name}
         </h1>
-        {service.mode === 'in_person' && <InPersonBadge />}
         <p className="text-base text-ink-muted">{service.summary}</p>
-        {service.modeNote && <p className="text-base text-ink-muted">{service.modeNote}</p>}
+        {(service.mode === 'in_person' || service.modeNote) && (
+          // The mode note sits next to the badge: it says why the visit is needed.
+          <div className="flex flex-col gap-1">
+            {service.mode === 'in_person' && <InPersonBadge />}
+            {service.modeNote && <p className="text-sm text-ink-muted">{service.modeNote}</p>}
+          </div>
+        )}
       </div>
 
-      <DetailCard headingId="cara-mengajukan" heading="Cara mengajukan">
-        <ul className="flex flex-col gap-3">
-          {service.channels.map((channel) => (
-            <li key={channel.url}>
-              <ChannelCard channel={channel} />
-            </li>
-          ))}
-        </ul>
-      </DetailCard>
+      <div className="grid gap-4 md:gap-5 lg:grid-cols-12 lg:items-start lg:gap-6">
+        <div className="flex flex-col gap-4 md:gap-5 lg:col-span-7">
+          <DetailCard headingId="cara-mengajukan" heading="Cara mengajukan">
+            <ul className="flex flex-col gap-3">
+              {service.channels.map((channel) => (
+                <li key={channel.url}>
+                  <ChannelCard channel={channel} />
+                </li>
+              ))}
+            </ul>
+          </DetailCard>
 
-      <DocumentsSection slug={service.slug} />
+          <DocumentsSection slug={service.slug} />
+        </div>
 
-      <AccountSection
-        needsAccount={service.needsAccount}
-        accountNote={service.accountNote}
-        accountSite={service.channels[0]}
-      />
+        <div className="flex flex-col gap-4 md:gap-5 lg:col-span-5">
+          <AccountSection
+            needsAccount={service.needsAccount}
+            accountNote={service.accountNote}
+            accountSite={service.channels[0]}
+          />
 
-      <OfficeSection offices={service.offices} />
+          <OfficeSection offices={service.offices} />
 
-      <SourceSection slug={service.slug} />
+          <SourceSection slug={service.slug} />
+        </div>
+      </div>
     </main>
   );
 }

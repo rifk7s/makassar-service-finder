@@ -27,9 +27,12 @@ export default function SearchResultsPage({ searchParams }: PageProps<'/cari'>) 
   );
 }
 
+// Search box, result count and results share one centered reading column.
+const resultColumn = 'mx-auto w-full max-w-3xl';
+
 function SearchBox({ defaultQuery }: { defaultQuery?: string }) {
   return (
-    <div className="w-full md:max-w-[672px]">
+    <div className={resultColumn}>
       <SearchForm defaultQuery={defaultQuery} />
     </div>
   );
@@ -45,7 +48,7 @@ async function SearchResults({ searchParams }: Pick<PageProps<'/cari'>, 'searchP
       <SearchBox defaultQuery={query} />
 
       {outcome.matchFound ? (
-        <section aria-labelledby="jumlah-hasil" className="flex flex-col gap-4">
+        <section aria-labelledby="jumlah-hasil" className={`flex flex-col gap-4 ${resultColumn}`}>
           <h2 id="jumlah-hasil" className="text-base font-normal text-ink-muted">
             {outcome.matches.length} layanan ditemukan
           </h2>
@@ -62,14 +65,11 @@ function NoMatch({ allServices }: { allServices: ServiceListItem[] }) {
   return (
     <section aria-labelledby="tidak-ditemukan" className="flex flex-col gap-4">
       <div className="flex flex-col gap-1 rounded-xl border border-line bg-surface p-4 shadow-card md:p-6">
-        <h2
-          id="tidak-ditemukan"
-          className="font-display text-[1.375rem] leading-7 font-bold tracking-[-0.2px] text-ink"
-        >
-          Layanan tidak ditemukan.
+        <h2 id="tidak-ditemukan" className="font-display text-section font-bold text-ink">
+          Layanan tidak ditemukan
         </h2>
         <p className="text-base text-ink-muted">
-          Coba kata lain, atau pilih dari layanan yang tersedia:
+          Coba kata lain, atau pilih salah satu layanan di bawah ini.
         </p>
       </div>
       <ServiceCardList services={allServices} variant="compact" />
