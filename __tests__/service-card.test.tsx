@@ -39,6 +39,15 @@ describe('ServiceCard', () => {
     expect(card.queryByText('Dukcapil Kota Makassar')).toBeNull();
     expect(card.queryByText('Datang langsung')).toBeNull();
   });
+
+  test('the title is an h3, or an h2 when the page asks for it, with the same style', () => {
+    const asH3 = render(<ServiceCard service={ktp} variant="detailed" />).container;
+    const asH2 = render(<ServiceCard service={ktp} variant="detailed" headingLevel="h2" />).container;
+    const h3 = within(asH3).getByRole('heading', { level: 3, name: 'KTP Elektronik (KTP baru)' });
+    const h2 = within(asH2).getByRole('heading', { level: 2, name: 'KTP Elektronik (KTP baru)' });
+
+    expect(h2.className).toBe(h3.className);
+  });
 });
 
 describe('ServiceIcon', () => {
