@@ -1,3 +1,6 @@
+import { faArrowRight } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import Link from 'next/link';
 import { SearchForm } from '@/components/search-form';
 import { ServiceCardList } from '@/components/service-card';
 import { getAllServices } from '@/lib/services';
@@ -23,12 +26,21 @@ export default async function HomePage() {
       </div>
 
       <section aria-labelledby="layanan-populer" className="flex flex-col gap-4">
-        <h2
-          id="layanan-populer"
-          className="font-display text-section font-bold text-ink"
-        >
-          Layanan populer
-        </h2>
+        <div className="flex items-center justify-between gap-4">
+          <h2
+            id="layanan-populer"
+            className="font-display text-section font-bold text-ink"
+          >
+            Layanan populer
+          </h2>
+          <Link
+            href="/layanan"
+            className="inline-flex min-h-11 shrink-0 items-center gap-1.5 text-sm font-semibold text-brand hover:underline hover:underline-offset-4 md:text-base"
+          >
+            Lihat semua
+            <FontAwesomeIcon icon={faArrowRight} aria-hidden="true" className="size-3" />
+          </Link>
+        </div>
         <ServiceCardList services={allServices} variant="compact" columns="two-then-four" />
       </section>
 
